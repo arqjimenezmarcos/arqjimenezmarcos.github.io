@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-55 -48 110 110' fill='none' stroke-width='15'%3E%3Cpath d='M-45 47V-10a22.5 22.5 0 0 1 45 0V8M0-10a22.5 22.5 0 0 1 45 0V25a22.5 22.5 0 0 1-45 0' stroke='%23c8973f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}
 </script>
@@ -1186,6 +1186,87 @@ button:active,.btn:active,.card:active .card-media{transform:scale(.98)}
 .card-media{animation:abrir linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
 @keyframes abrir{from{clip-path:inset(8% 6% round 18px)}to{clip-path:inset(0 round 18px)}}
 }}
+
+/* ===== La marca y logo animado ===== */
+.trazo path,.logo svg path{stroke-dasharray:1.01;animation:trazar .9s cubic-bezier(.65,0,.35,1) both}
+.trazo path+path,.logo svg path+path{animation-delay:.6s;animation-duration:.6s}
+@keyframes trazar{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+.marca section{padding:var(--s12) var(--margen);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.marca p{max-width:56ch;font-size:19px}
+.marca h1{font-size:clamp(2.5rem,6vw,4.5rem)}
+.marca .marca-cabeza{background:#0f1823;color:#f2f4f5}
+.marca-cabeza button{background:none;border:0;padding:var(--s3);border-radius:18px;min-height:0}
+.marca section.marca-tres{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--s8);background:var(--card)}
+.marca-tres>div{flex:1 1 240px;max-width:320px}
+.marca-tres h3{font-size:24px;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){.trazo path,.logo svg path{animation:none}}
+@media(max-width:700px),(max-height:560px){header{gap:4px;padding-inline:12px}#tema::before{display:inline-block;margin:0}header a:not(.logo){padding:8px 9px}header #tema{padding:8px 10px}}
+
+/* Marca de agua y flechas del recorrido */
+.sin-marca{position:relative}
+.frame-stack.sin-marca{position:absolute}
+.sin-marca::after{content:"";position:absolute;inset:0;background:var(--marca) repeat center/220px;opacity:.2;pointer-events:none;z-index:2}
+.viewer-stage img,.plan-card img,.card-media img,.doc-preview img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+.flecha{position:absolute;top:50%;translate:0 -50%;z-index:7;width:48px;height:48px;padding:0;font-size:28px;line-height:1;background:#0f1823b8;border:1px solid #f2f4f540;color:#f2f4f5}
+.flecha:hover{background:#f2f4f5;color:#0f1823}
+.flecha.izq{left:16px}.flecha.der{right:16px}
+
+/* El estudio */
+.q-hola .identidad{border-radius:8px;padding:40px 24px}
+.quien section{max-width:1080px;margin:0 auto;padding:64px var(--margen);border-bottom:1px solid var(--ln)}
+.quien section:last-child{border:0}
+.quien .q-hola{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:center}
+.quien h1{font-size:clamp(2rem,4.5vw,3.5rem)}
+.q-hola p{font-size:20px;margin:20px 0 28px;max-width:46ch}
+.q-hola .foto{justify-self:center;margin:0}
+.quien ul,.quien ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;margin-top:24px;counter-reset:paso}
+.quien h3{font-size:21px;margin-bottom:8px}
+.quien li p{color:var(--mut)}
+.quien ol li::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:44px;height:52px;margin-bottom:14px;border-radius:99px 99px 2px 2px;background:#0f1823;color:#f2f4f5;border-bottom:3px solid #c8973f;font-weight:600}
+@media(max-width:760px){.quien .q-hola{grid-template-columns:1fr}.quien section{padding-block:48px}}
+
+/* Identidad animada en Contacto */
+.identidad .sello{position:relative;display:grid;place-items:center;width:300px;max-width:100%;height:330px;padding:0;margin-bottom:28px;background:none;border:0;border-radius:150px 150px 4px 4px}
+.sello i{position:absolute;inset:0;border:1px solid #c8973f;border-bottom:0;border-radius:inherit;animation:subir 1.1s var(--salida) both}
+.sello i+i{inset:22px 22px 0;border-color:#2f5d86;border-radius:128px 128px 0 0;animation-delay:.15s}
+.sello svg{overflow:visible}
+.sello path{stroke-dasharray:1.01;animation:trazar 1.1s cubic-bezier(.65,0,.35,1) .35s both}
+.sello path+path{animation-delay:1.3s;animation-duration:.8s}
+.identidad h2,.identidad p{animation:entrar .7s var(--salida) 1.8s both}
+.identidad .lema{text-transform:none;letter-spacing:0;font-size:16px;max-width:34ch;margin-top:18px;color:#f2f4f5;animation-delay:2.1s}
+@keyframes subir{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes entrar{from{opacity:0;translate:0 14px}to{opacity:1;translate:0}}
+/* Botón de música */
+#musica{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--ln);font-size:13px}
+#musica[hidden]{display:none}
+#musica[aria-pressed=true]{background:transparent;color:var(--tx);border-color:#c8973f;box-shadow:none}
+#musica span{display:flex;align-items:flex-end;gap:2px;height:14px}
+#musica i{width:3px;height:5px;background:currentColor;border-radius:2px}
+#musica[aria-pressed=true] i{animation:onda .9s ease-in-out infinite alternate}
+#musica i:nth-child(2){height:11px;animation-delay:-.4s}
+#musica i:nth-child(3){height:7px;animation-delay:-.7s}
+@keyframes onda{to{height:14px}}
+@media(max-width:700px),(max-height:560px){header #musica{order:1;font-size:0;gap:0;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.sello i,.sello path,.identidad h2,.identidad p,#musica i{animation:none!important}}
+
+/* Ajustes: contacto, historia, estudio e idioma */
+.contacto{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.habla{width:100%;min-width:0}
+textarea{resize:vertical;max-width:100%;min-height:96px;max-height:320px}
+.retrato h2{letter-spacing:.02em}
+.historia{max-width:920px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:32px 48px}
+.historia::before{display:none}
+.historia>h2,.historia>p{grid-column:1/-1;margin:0}
+.historia h3{font-size:20px;padding-top:14px;border-top:3px solid #c8973f;margin-bottom:8px}
+.historia div p{font-size:17px;margin:0;line-height:1.6}
+.servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:24px}
+.servicios a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.servicios .card-media{aspect-ratio:4/5!important;width:100%;border-radius:999px 999px 8px 8px;margin-bottom:8px}
+.servicios p{color:var(--mut)}
+.servicios span{margin-top:auto;color:var(--ac);font-weight:600}
+.quien .q-fin{text-align:center}
+#idioma{background:transparent;border:1.5px solid var(--ln);font-size:13px;font-weight:600;min-width:52px}
+@media(max-width:700px),(max-height:560px){header #idioma{order:1;padding:8px 10px}.historia{grid-template-columns:1fr}.contacto{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1224,10 +1305,10 @@ button:active,.btn:active,.card:active .card-media{transform:scale(.98)}
 
 <header>
   <!-- MONOGRAMA OFICIAL MJ CORREGIDO: viewBox="-62 -54 124 120" garantiza margen completo sin recortes -->
-  <a class="logo" href="#inicio" aria-label="MARCOS JIMENEZ Proyectos y obra">
+  <a class="logo" href="#inicio" aria-label="Marcos Jimenez, ir al inicio">
     <svg width="40" height="39" viewBox="-62 -54 124 120" fill="none" stroke-width="15" stroke-linecap="butt" aria-hidden="true">
-      <path d="M-45 47.5 V-10 A22.5 22.5 0 0 1 0 -10 V8 M0 -10 A22.5 22.5 0 0 1 45 -10" stroke="currentColor"/>
-      <path d="M45 -10 V25 A22.5 22.5 0 0 1 0 25" stroke="#C8973F"/>
+      <path pathLength="1" d="M-45 47.5 V-10 A22.5 22.5 0 0 1 0 -10 V8 M0 -10 A22.5 22.5 0 0 1 45 -10" stroke="currentColor"/>
+      <path pathLength="1" d="M45 -10 V25 A22.5 22.5 0 0 1 0 25" stroke="#C8973F"/>
     </svg>
     <span class="logo-text">
       MARCOS JIMENEZ
@@ -1235,8 +1316,11 @@ button:active,.btn:active,.card:active .card-media{transform:scale(.98)}
     </span>
   </a>
   <a href="#inicio">Proyectos</a>
+  <a href="#estudio">El estudio</a>
   <a href="#contacto">Contacto</a>
   <a href="#subir" id="nsub" style="display:none">Mi panel</a>
+  <button id="musica" type="button" aria-pressed="false" hidden><span aria-hidden="true"><i></i><i></i><i></i></span>Música</button>
+  <button id="idioma" type="button" translate="no">EN</button>
   <button id="tema" type="button"></button>
 </header>
 
@@ -1265,6 +1349,32 @@ const svg = (h, v = '0 0 840 520') => {
   d.innerHTML = `<svg viewBox="${v}" preserveAspectRatio="xMidYMid meet">${h}</svg>`;
   return d.firstChild;
 };
+const flecha = (t, label, lado, onclick) => el('button', { type: 'button', className: 'flecha ' + lado, textContent: t, ariaLabel: label, onclick });
+
+// Marca de agua MJ: mismo monograma del logo, en gris claro y repetido
+const MARCA = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="200" viewBox="0 0 260 200"><g transform="translate(130 100) rotate(-20) scale(.55)" fill="none"><g stroke="#333" stroke-opacity=".5"><path d="M-45 47.5V-10a22.5 22.5 0 0 1 45 0V8M0-10a22.5 22.5 0 0 1 45 0" stroke-width="19"/><path d="M39.5-2H50.5V25A28 28 0 0 1-5.5 25H5.5A17 17 0 0 0 39.5 25Z" stroke-width="7"/></g><g stroke="#e1e4e7"><path d="M-45 47.5V-10a22.5 22.5 0 0 1 45 0V8M0-10a22.5 22.5 0 0 1 45 0" stroke-width="14"/><path d="M39.5-2H50.5V25A28 28 0 0 1-5.5 25H5.5A17 17 0 0 0 39.5 25Z" stroke-width="4"/></g></g></svg>');
+document.documentElement.style.setProperty('--marca', `url("${MARCA}")`);
+const marcada = u => String(u || '').endsWith('#wm'); // ya trae la marca grabada
+
+// Graba la marca en el archivo antes de subirlo: el original sin marca nunca se publica
+async function grabarMarca(file) {
+  const bm = await createImageBitmap(file);
+  const k = Math.min(1, 2400 / Math.max(bm.width, bm.height));
+  const c = el('canvas', { width: Math.round(bm.width * k), height: Math.round(bm.height * k) });
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff';
+  x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(bm, 0, 0, c.width, c.height);
+  const im = new Image();
+  im.src = MARCA;
+  await im.decode();
+  const w = Math.max(c.width, c.height) / 5, h = w * 200 / 260;
+  x.globalAlpha = 0.2;
+  for (let j = 0; j * h < c.height; j++)
+    for (let i = 0; i * w < c.width + w; i++) x.drawImage(im, i * w - (j % 2) * w / 2, j * h, w, h);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('No se pudo marcar la imagen')), 'image/jpeg', 0.88));
+}
+
 const preload = urls => urls.filter(Boolean).forEach(u => { const im = new Image(); im.src = u; });
 
 // Monograma SVG reutilizable con geometría exacta del Manual de Marca 2026
@@ -1319,6 +1429,7 @@ function createSyncedDayNightViewer({ initialView, onTimeChange, initialHour = 0
     const hasDedicatedNight = Boolean(viewObj.nightUrl && viewObj.nightUrl !== dUrl);
 
     dayImg.src = dUrl;
+    stack.classList.toggle('sin-marca', !marcada(dUrl));
     dayImg.alt = viewObj.name || 'Vista arquitectónica';
 
     if (hasDedicatedNight) {
@@ -1530,7 +1641,7 @@ const DEMOS = [
   "name": "Centro de Reciclaje Belimar",
   "area": "Planta industrial · Nueva Esparta",
   "desc": "Planta de reciclaje y fabricación de plásticos en El Piache, Estado Nueva Esparta. Trabajo de grado, 2024.",
-  "historia": "En Nueva Esparta faltan espacios dedicados a reciclar y transformar plástico. La propuesta reúne acopio, reciclado y fabricación en una sola planta, abierta también a visitas guiadas. Un volumen central más alto ordena el conjunto, los paneles en azul filtran el sol, la nave lleva paneles solares y una botella escultórica marca el lugar.",
+  "historia": "El problema: en Nueva Esparta faltan espacios para reciclar y transformar plástico.\nLa respuesta: una sola planta en El Piache que recibe, recicla y fabrica. El material no tiene que salir del conjunto para volver a ser útil.\nLa forma: un volumen central más alto ordena el conjunto. Los paneles azules filtran el sol y la nave lleva paneles solares.\nLa razón de fondo: también recibe visitas guiadas, para que reciclar se vea y se aprenda. La botella escultórica lo anuncia desde fuera.",
   "day": {
    "url": "img/b-jardin.jpg"
   },
@@ -1763,7 +1874,7 @@ function home() {
       const rCount = getRooms(p).length;
       g.append(
         el('a', { className: 'card', href: `#p-${p.id}-exterior` },
-          el('div', { className: 'card-media' },
+          el('div', { className: marcada(coverUrl) ? 'card-media' : 'card-media sin-marca' },
             coverUrl ? el('img', { src: coverUrl, alt: p.name }) : el('div', { style: 'height:100%;display:grid;place-items:center' }, brandMarkSVG(56, true)),
             el('span', { className: 'card-badge', textContent: rCount ? `${vCount} vistas, ${rCount} ambientes` : `${vCount} vistas y planos` })
           ),
@@ -1849,7 +1960,10 @@ function exterior(p) {
   );
   if (!p.historia) return viewer.stage;
   return el('div', { className: 'con-historia' }, viewer.stage,
-    el('article', { className: 'historia' }, el('h2', { textContent: 'La historia' }), el('p', { textContent: p.historia })));
+    el('article', { className: 'historia' }, el('h2', { textContent: 'La historia' }), ...p.historia.split('\n').filter(Boolean).map(l => {
+      const m = l.match(/^([^:.]{3,30}):\s*(.+)$/);
+      return m ? el('div', {}, el('h3', { textContent: m[1] }), el('p', { textContent: m[2][0].toUpperCase() + m[2].slice(1) })) : el('p', { textContent: l });
+    })));
 }
 
 // ============================================================================
@@ -1887,13 +2001,13 @@ function modelo(p) {
     vi3d = (nextIdx + views.length) % views.length;
     const v = views[vi3d];
     viewer.setView(v);
-    pillEl.textContent = `${v.tag || `ÁNGULO 0${vi3d + 1}`} · ${vi3d + 1} DE ${views.length}`;
+    pillEl.textContent = `Vista ${vi3d + 1} de ${views.length}`;
     titleEl.textContent = v.name;
     descEl.textContent = v.desc || p.desc || '';
     thumbBtns.forEach((b, j) => b.ariaPressed = String(j === vi3d));
 
     pinsBox.textContent = '';
-    const pins = v.pins || (rooms.length ? [{ label: `Entrar a ${rooms[vi3d % rooms.length].name}`, t: vi3d % rooms.length, x: 52, y: 55 }] : []);
+    const pins = v.pins || [];
     for (const pin of pins) {
       if (!rooms[pin.t]) continue;
       pinsBox.append(el('button', {
@@ -2014,6 +2128,7 @@ function planos(p) {
       pIdx = idx;
       const pl = uploadedPlans[idx];
       holder.replaceChildren(el('img', { src: pl.url, alt: pl.name || p.name }));
+      holder.classList.toggle('sin-marca', !marcada(pl.url));
     };
     const tabs = uploadedPlans.map((pl, i) => el('button', {
       type: 'button',
@@ -2113,9 +2228,6 @@ function recorrido(p) {
     allowCompare: true
   });
 
-  const pinsBox = el('div', { style: 'position:absolute;inset:0;z-index:5;pointer-events:none' });
-  viewer.stage.append(pinsBox);
-
   const pillEl = el('div', { className: 'pill-info' });
   const titleEl = el('h1');
   const infoEl = el('p');
@@ -2125,26 +2237,14 @@ function recorrido(p) {
     ri = (nextIdx + rooms.length) % rooms.length;
     const rm = rooms[ri];
     viewer.setView(rm);
-    pillEl.textContent = `${rm.level || 'INTERIOR'} · AMBIENTE ${ri + 1} DE ${rooms.length}`;
+    pillEl.textContent = `Ambiente ${ri + 1} de ${rooms.length}`;
     titleEl.textContent = rm.name;
     infoEl.textContent = rm.info || rm.desc || '';
     sideBtns.forEach((b, j) => b.ariaPressed = String(j === ri));
 
-    pinsBox.textContent = '';
-    const navs = rm.go && rm.go.length
-      ? rm.go
-      : (rooms.length > 1 ? [{ label: `Ir a ${rooms[(ri + 1) % rooms.length].name}`, t: (ri + 1) % rooms.length, x: 52, y: 56 }] : []);
-    for (const h of navs) {
-      if (!rooms[h.t]) continue;
-      pinsBox.append(el('button', {
-        className: 'pin',
-        type: 'button',
-        style: `left:${h.x}%;top:${h.y}%;pointer-events:auto`,
-        ariaLabel: h.label,
-        onclick: () => goRoom(h.t)
-      }, el('span', { textContent: h.label })));
-    }
   }
+
+  if (rooms.length > 1) viewer.stage.append(flecha('‹', 'Ambiente anterior', 'izq', () => goRoom(ri - 1)), flecha('›', 'Ambiente siguiente', 'der', () => goRoom(ri + 1)));
 
   viewer.stage.append(
     el('div', { className: 'stage-top' },
@@ -2172,7 +2272,7 @@ function recorrido(p) {
   },
     el('img', { src: rm.dayUrl, alt: rm.name }),
     el('div', {},
-      el('small', { textContent: `${rm.level || 'INTERIOR'}` }),
+      rooms.some(r => r.level !== rooms[0].level) && el('small', { textContent: rm.level || 'Interior' }),
       el('span', { textContent: rm.name })
     )
   ));
@@ -2195,7 +2295,7 @@ function carpeta(p) {
   for (const f of (p.files || [])) {
     const isImg = (f.type || '').startsWith('image/');
     g.append(el('a', { className: 'doc-card', href: f.url, target: '_blank', rel: 'noopener' },
-      el('div', { className: 'doc-preview' },
+      el('div', { className: isImg && !marcada(f.url) ? 'doc-preview sin-marca' : 'doc-preview' },
         isImg ? el('img', { src: f.url, alt: f.name }) : el('span', { textContent: (f.name.split('.').pop() || 'PDF').toUpperCase() })
       ),
       el('div', { className: 'doc-info' },
@@ -2229,12 +2329,27 @@ const numeroWa = t => { const n = t.replace(/\D/g, ''); return t.trim().startsWi
 CONTACTO.whatsapp = numeroWa(CONTACTO.telefono);
 try { CONTACTO.foto = localStorage.getItem('foto') || CONTACTO.foto; } catch (e) {}
 
+// Identidad MJ: los arcos se levantan, entra el tramo ocre y aparece el nombre. Al tocar, se repite.
+function identidad() {
+  const caja = el('div', { className: 'retrato identidad' });
+  const armar = () => {
+    const logo = brandMarkSVG(190, true);
+    logo.querySelectorAll('path').forEach(t => t.setAttribute('pathLength', '1'));
+    caja.replaceChildren(
+      el('button', { type: 'button', className: 'sello', ariaLabel: 'Repetir la animación del logo', onclick: armar }, el('i'), el('i'), logo),
+      el('h2', { textContent: 'Marcos Jimenez' }),
+      el('p', { textContent: 'Proyectos y obra' }),
+      el('p', { className: 'lema', textContent: 'La M y la J se dibujan con arcos. El tramo ocre es la obra: cuando el dibujo se construye.' }));
+  };
+  armar();
+  return caja;
+}
+
 function contacto() {
   const c = CONTACTO;
   const foto = el('div', { className: 'foto' }, brandMarkSVG(86, true));
-  const im = el('img', { alt: 'Arquitecto Marcos Jimenez', src: c.foto });
+  const im = el('img', { alt: 'Arquitecto Marcos Jiménez', src: c.foto });
   im.onload = () => foto.replaceChildren(im);
-
   let tipo = 'Casa nueva';
   const idea = el('textarea', {
     rows: 3,
@@ -2260,8 +2375,8 @@ function contacto() {
   return el('div', { className: 'contacto' },
     el('div', { className: 'retrato' },
       foto,
-      el('h2', { textContent: 'Marcos Jimenez' }),
-      el('p', { textContent: 'Proyectos y obra' })
+      el('h2', { textContent: 'Marcos Jiménez' }),
+      el('p', { textContent: 'Arquitecto' })
     ),
     el('div', { className: 'habla' },
       el('h1', { textContent: 'Hablemos de tu próximo proyecto' }),
@@ -2272,7 +2387,7 @@ function contacto() {
         className: 'wa',
         type: 'button',
         textContent: 'Enviar consulta por WhatsApp',
-        onclick: () => window.open('https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(`Hola Marcos. Proyecto: ${tipo}. ${idea.value.trim()}`), '_blank', 'noopener')
+        onclick: () => window.open('https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(idioma === 'en' ? `Hi Marcos. Project: ${EN[tipo] || tipo}. ${idea.value.trim()}` : `Hola Marcos. Proyecto: ${tipo}. ${idea.value.trim()}`), '_blank', 'noopener')
       }),
       row('Teléfono / WhatsApp', c.telefono, 'https://wa.me/' + c.whatsapp),
       row('Correo electrónico', c.correo, 'mailto:' + c.correo),
@@ -2429,13 +2544,13 @@ function buildPanelUI() {
     if (!coverState.dayUrl) return;
     const pv = createSyncedDayNightViewer({
       initialView: { dayUrl: coverState.dayUrl, nightUrl: coverState.nightUrl, name: inName.value || 'Vista previa portada' },
-      initialHour: 45,
+      initialHour: 0,
       allowCompare: true,
       compact: true
     });
     pv.stage.append(
       el('div', { className: 'stage-top' },
-        el('div', { className: 'pill-info', textContent: coverState.nightUrl ? 'PAR DÍA + NOCHE REAL VERIFICADO' : 'VISTA PREVIA · NOCHE SIMULADA SOBRE MISMO ENCUADRE' }),
+        el('div', { className: 'pill-info', textContent: 'Vista previa de la portada' }),
         pv.compareBtn
       ),
       el('div', { className: 'stage-bottom', style: 'justify-content:flex-end' }, pv.atmoControl)
@@ -2616,15 +2731,18 @@ function buildPanelUI() {
     if (!fileOrExisting && !fallbackUrl) return null;
     if (fileOrExisting instanceof File) {
       const clean = customName || fileOrExisting.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+      const esImagen = fileOrExisting.type.startsWith('image/');
+      const body = esImagen ? await grabarMarca(fileOrExisting) : fileOrExisting;
+      const type = body.type || 'application/octet-stream';
+      const tag = esImagen ? '#wm' : '';
       if (sb) {
-        const ext = (fileOrExisting.name.split('.').pop() || 'jpg').toLowerCase();
+        const ext = esImagen ? 'jpg' : fileOrExisting.name.split('.').pop().toLowerCase();
         const path = crypto.randomUUID() + '.' + ext;
-        const { error } = await sb.storage.from('proyectos').upload(path, fileOrExisting);
+        const { error } = await sb.storage.from('proyectos').upload(path, body, { contentType: type });
         if (error) throw error;
-        const publicUrl = sb.storage.from('proyectos').getPublicUrl(path).data.publicUrl;
-        return { name: clean, type: fileOrExisting.type || 'image/jpeg', url: publicUrl };
+        return { name: clean, type, url: sb.storage.from('proyectos').getPublicUrl(path).data.publicUrl + tag };
       }
-      return { name: clean, type: fileOrExisting.type || 'image/jpeg', url: URL.createObjectURL(fileOrExisting) };
+      return { name: clean, type, url: URL.createObjectURL(body) + tag };
     }
     if (fileOrExisting && fileOrExisting.url) return fileOrExisting;
     return fallbackUrl ? { name: customName || 'Imagen', type: 'image/jpeg', url: fallbackUrl } : null;
@@ -2854,6 +2972,33 @@ login.querySelector('#in').onclick = async () => {
   login.querySelector('#lm').textContent = error ? 'Correo o contraseña incorrectos.' : '';
 };
 
+function servicio(t, x, img, href) {
+  return el('a', { href }, el('div', { className: 'card-media sin-marca' }, el('img', { src: img, alt: t })), el('h3', { textContent: t }), el('p', { textContent: x }), el('span', { textContent: 'Ver ejemplo' }));
+}
+
+function estudio() {
+  const item = (t, x) => el('li', {}, el('h3', { textContent: t }), el('p', { textContent: x }));
+  return el('div', { className: 'quien' },
+    el('section', { className: 'q-hola' },
+      el('div', {},
+        el('h1', { textContent: 'Ve tu obra antes de construirla' }),
+        el('p', { textContent: 'Arquitectura desde La Asunción, Nueva Esparta. Dibujo tu proyecto y te lo muestro en 3D para que decidas con claridad.' }),
+        el('a', { className: 'btn main-btn', href: '#contacto', textContent: 'Conversar sobre mi proyecto' })),
+      identidad()),
+    el('section', {}, el('h2', { textContent: 'Qué hago por ti' }),
+      el('div', { className: 'servicios' },
+        servicio('Diseño', 'Casas, locales, remodelaciones e interiores pensados para tu terreno y tu forma de usarlos.', 'img/f-salon.jpg', '#p-farcito-recorrido'),
+        servicio('Planos', 'Arquitectura, estructura, instalaciones sanitarias y eléctricas.', 'img/b-plano2.jpg', '#p-belimar-planos'),
+        servicio('Imágenes 3D', 'Ves espacios, materiales y luz antes de gastar en obra.', 'img/b-jardin.jpg', '#p-belimar-modelo'))),
+    el('section', {}, el('h2', { textContent: 'Cómo trabajamos' }),
+      el('ol', {},
+        item('Conversamos', 'Me cuentas qué necesitas, dónde y en qué plazo.'),
+        item('Lo ves', 'Te presento la propuesta en imágenes y la ajustamos.'),
+        item('Recibes los planos', 'Quedan listos para llevar a obra.'))),
+    el('section', { className: 'q-fin' }, el('h2', { textContent: '¿Construimos el tuyo?' }),
+      el('a', { className: 'btn main-btn', href: '#contacto', textContent: 'Conversemos' })));
+}
+
 function render() {
   const h = location.hash.slice(1).split('-');
   const m = $('m'), f = $('f');
@@ -2884,6 +3029,8 @@ function render() {
     }));
   } else if (h[0] === 'subir') {
     m.append(sb && !session ? login : buildPanelUI());
+  } else if (h[0] === 'estudio') {
+    m.append(estudio());
   } else if (h[0] === 'contacto') {
     m.append(contacto());
   } else {
@@ -2951,6 +3098,8 @@ render();
 
 // --- WhatsApp siempre a mano, título por vista y aviso de proyectos de muestra ---
 
+addEventListener('contextmenu', e => { if (e.target.closest('.viewer-stage,.plan-card,.card-media,.doc-preview')) e.preventDefault(); });
+
 const flota = el('a', { className: 'flota', textContent: 'WhatsApp', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + CONTACTO.whatsapp + '?text=' + encodeURIComponent('Hola Marcos, quiero conversar sobre un proyecto.') });
 document.body.append(flota);
 const ajustar = () => {
@@ -2960,7 +3109,6 @@ const ajustar = () => {
 };
 addEventListener('hashchange', ajustar);
 ajustar();
-render();
 
 // --- Elegir el proyecto de portada ---
 function seccionPortada(w) {
@@ -3008,6 +3156,99 @@ function vestirPanel() {
 }
 new MutationObserver(vestirPanel).observe($('m'), { childList: true });
 vestirPanel();
+
+// --- Música ambiental: coloca tu pista en marca/ambiente.mp3 ---
+(() => {
+  const boton = $('musica');
+  const audio = new Audio();
+  audio.loop = true;
+  let fundido;
+  const guardar = v => { try { localStorage.setItem('musica', v); } catch (e) {} };
+  const sonar = async () => {
+    audio.volume = 0;
+    try { await audio.play(); } catch (e) { return; }
+    boton.ariaPressed = 'true';
+    clearInterval(fundido);
+    fundido = setInterval(() => { audio.volume = Math.min(.25, audio.volume + .01); if (audio.volume >= .25) clearInterval(fundido); }, 80);
+  };
+  const callar = () => { clearInterval(fundido); audio.pause(); boton.ariaPressed = 'false'; };
+  boton.onclick = () => { const on = audio.paused; guardar(on ? '1' : '0'); on ? sonar() : callar(); };
+  audio.onloadedmetadata = () => {
+    boton.hidden = false;
+    let quiere = false;
+    try { quiere = localStorage.getItem('musica') === '1'; } catch (e) {}
+    // Los navegadores solo permiten sonido después de un toque del visitante
+    if (quiere) addEventListener('pointerdown', e => { if (!e.target.closest('#musica')) sonar(); }, { once: true });
+  };
+  audio.src = 'marca/ambiente.mp3';
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause();
+    else if (boton.ariaPressed === 'true') audio.play().catch(() => {});
+  });
+})();
+
+// --- Idioma: textos fijos a mano; lo que publiques en español se traduce solo ---
+const EN = {"Proyectos": "Projects", "El estudio": "The studio", "Contacto": "Contact", "Mi panel": "My panel", "Música": "Music", "Modo claro": "Light mode", "Modo oscuro": "Dark mode", "PROYECTOS Y OBRA": "DESIGN & CONSTRUCTION", "Proyectos y obra": "Design & construction", "Tu proyecto, antes de construirlo": "Your project, before it's built", "Recorre cada proyecto vista por vista.": "Explore each project view by view.", "Buscar proyecto…": "Search projects…", "Buscar proyecto": "Search projects", "No se encontraron proyectos con ese criterio.": "No projects match your search.", "Ver proyecto": "View project", "Conoce su historia": "Read its story", "Exterior": "Exterior", "EXTERIOR": "EXTERIOR", "Vistas": "Views", "Planos": "Drawings", "Recorrido": "Walkthrough", "Carpeta": "Files", "Conversemos": "Let's talk", "Pantalla completa ⤢": "Full screen ⤢", "Ver en Planos": "See drawings", "Cerrar ✕": "Close ✕", "Ambiente anterior": "Previous room", "Ambiente siguiente": "Next room", "La historia": "The story", "El problema": "The problem", "La respuesta": "The answer", "La forma": "The form", "La razón de fondo": "The deeper reason", "En Nueva Esparta faltan espacios para reciclar y transformar plástico.": "Nueva Esparta lacks places to recycle and transform plastic.", "Una sola planta en El Piache que recibe, recicla y fabrica. El material no tiene que salir del conjunto para volver a ser útil.": "A single plant in El Piache that collects, recycles and manufactures. Material never has to leave the site to become useful again.", "Un volumen central más alto ordena el conjunto. Los paneles azules filtran el sol y la nave lleva paneles solares.": "A taller central volume organizes the complex. Blue panels filter the sun and the main hall carries solar panels.", "También recibe visitas guiadas, para que reciclar se vea y se aprenda. La botella escultórica lo anuncia desde fuera.": "It also hosts guided visits, so recycling can be seen and learned. The sculptural bottle announces it from outside.", "Ve tu obra antes de construirla": "See your building before you build it", "Arquitectura desde La Asunción, Nueva Esparta. Dibujo tu proyecto y te lo muestro en 3D para que decidas con claridad.": "Architecture from La Asunción, Nueva Esparta. I draw your project and show it to you in 3D so you can decide with clarity.", "Conversar sobre mi proyecto": "Talk about my project", "Qué hago por ti": "What I do for you", "Diseño": "Design", "Casas, locales, remodelaciones e interiores pensados para tu terreno y tu forma de usarlos.": "Homes, commercial spaces, remodels and interiors designed for your site and the way you use them.", "Arquitectura, estructura, instalaciones sanitarias y eléctricas.": "Architecture, structure, plumbing and electrical.", "Imágenes 3D": "3D imagery", "Ves espacios, materiales y luz antes de gastar en obra.": "See spaces, materials and light before spending on construction.", "Ver ejemplo": "See an example", "Cómo trabajamos": "How we work", "Conversamos": "We talk", "Me cuentas qué necesitas, dónde y en qué plazo.": "Tell me what you need, where and by when.", "Lo ves": "You see it", "Te presento la propuesta en imágenes y la ajustamos.": "I present the proposal in images and we refine it.", "Recibes los planos": "You get the drawings", "Quedan listos para llevar a obra.": "Ready to take to the building site.", "¿Construimos el tuyo?": "Shall we build yours?", "La M y la J se dibujan con arcos. El tramo ocre es la obra: cuando el dibujo se construye.": "The M and the J are drawn with arches. The ochre stroke is the build: when the drawing becomes real.", "Arquitecto": "Architect", "Hablemos de tu próximo proyecto": "Let's talk about your next project", "Selecciona el tipo de encargo y envíame un mensaje directo por WhatsApp:": "Pick the type of work and message me directly on WhatsApp:", "Casa nueva": "New home", "Remodelación": "Remodel", "Local comercial": "Commercial space", "Interiorismo": "Interiors", "Ubicación del terreno o inmueble, área aproximada, programa que necesitas y plazos…": "Location of the site or property, approximate area, what you need and timeline…", "Describe tu proyecto": "Describe your project", "Enviar consulta por WhatsApp": "Send inquiry on WhatsApp", "Teléfono / WhatsApp": "Phone / WhatsApp", "Correo electrónico": "Email"};
+let idioma = 'es';
+try { idioma = localStorage.getItem('idioma') || 'es'; } catch (e) {}
+$('idioma').textContent = idioma === 'en' ? 'ES' : 'EN';
+$('idioma').ariaLabel = idioma === 'en' ? 'Ver en español' : 'View in English';
+$('idioma').onclick = () => {
+  try { localStorage.setItem('idioma', idioma === 'en' ? 'es' : 'en'); } catch (e) {}
+  location.reload();
+};
+if (idioma === 'en') {
+  document.documentElement.lang = 'en';
+  const patrones = [
+    [/^Ambiente (\d+) de (\d+)$/, 'Room $1 of $2'], [/^Vista (\d+) de (\d+)$/, 'View $1 of $2'],
+    [/^Recorrer (.+)$/, 'Explore $1'], [/^Proyecto destacado: (.+)$/, 'Featured project: $1'],
+    [/^RECORRIDO \((\d+)\)$/, 'WALKTHROUGH ($1)'], [/^Planos de (.+)$/, '$1 drawings'],
+    [/^Carpeta técnica de (.+)$/, '$1 technical files'], [/^Seguir a (.+)$/, (m, x) => 'Next: ' + (EN[x] || x)]
+  ];
+  // Solo se envían al traductor los textos públicos de tus proyectos
+  const propios = () => new Set(all().flatMap(p => [p.area, p.desc,
+    ...(p.historia || '').split('\n').flatMap(l => { const m = l.match(/^([^:.]{3,30}):\s*(.+)$/); return m ? [m[1], m[2][0].toUpperCase() + m[2].slice(1)] : [l]; }),
+    ...getViews3D(p).flatMap(v => [v.name, v.desc]), ...getRooms(p).flatMap(r => [r.name, r.info]),
+    ...(p.plans || []).map(x => x.name)]).filter(Boolean).map(t => t.trim()));
+  const pedidos = new Map();
+  const automatico = t => {
+    if (!pedidos.has(t)) pedidos.set(t, (async () => {
+      try { const g = localStorage.getItem('en:' + t); if (g) return g; } catch (e) {}
+      const trozos = t.match(/[\s\S]{1,220}(?=\s|$)/g) || [t];
+      const out = [];
+      for (const q of trozos) {
+        const r = await (await fetch('https://api.mymemory.translated.net/get?langpair=es|en&q=' + encodeURIComponent(q.trim()))).json();
+        if (Number(r.responseStatus) !== 200) throw new Error('sin cupo');
+        out.push(r.responseData.translatedText);
+      }
+      const final = out.join(' ');
+      try { localStorage.setItem('en:' + t, final); } catch (e) {}
+      return final;
+    })().catch(() => t));
+    return pedidos.get(t);
+  };
+  const traducir = (texto, poner, lista) => {
+    const t = texto.trim();
+    if (!t) return;
+    let fijo = EN[t];
+    if (!fijo) for (const [re, a] of patrones) if (re.test(t)) { fijo = t.replace(re, a); break; }
+    if (fijo) { if (fijo !== t) poner(texto.replace(t, () => fijo)); return; }
+    if (lista.has(t)) automatico(t).then(x => { if (x !== t) poner(texto.replace(t, () => x)); });
+  };
+  const pasar = () => {
+    if (location.hash === '#subir') return; // tu panel se queda en español
+    const lista = propios();
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      const nodo = n;
+      if (!nodo.parentElement.closest('script, style, [translate=no]')) traducir(nodo.data, v => { nodo.data = v; }, lista);
+    }
+    for (const a of ['placeholder', 'aria-label'])
+      document.querySelectorAll(`[${a}]`).forEach(e => traducir(e.getAttribute(a), v => e.setAttribute(a, v), lista));
+  };
+  new MutationObserver(pasar).observe(document.body, { childList: true, subtree: true });
+  pasar();
+}
 
 // --- Experiencia: avance de lectura, flechas, deslizar y fundido entre vistas ---
 const barra = el('div', { className: 'avance' });
