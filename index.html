@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-55 -48 110 110' fill='none' stroke-width='15'%3E%3Cpath d='M-45 47V-10a22.5 22.5 0 0 1 45 0V8M0-10a22.5 22.5 0 0 1 45 0V25a22.5 22.5 0 0 1-45 0' stroke='%23c8973f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <script>
 try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}
 </script>
@@ -1122,6 +1122,70 @@ footer{gap:8px}
 input,textarea{border-radius:10px}input[type=search]{border-radius:99px;padding:12px 20px}
 .tools{border:0;align-items:center}
 @media(max-width:700px),(max-height:560px){header a:not(.logo){padding:8px 12px}header #tema{font-size:0}}
+
+/* ===== Sistema 8 pt y tipografía editorial ===== */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--margen:clamp(20px,5vw,72px)}
+body{font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;letter-spacing:0}
+h1,h2,h3,.brand-caps,.card-body b{font-family:Marcellus,Georgia,serif;font-weight:400;text-transform:none;letter-spacing:0;text-wrap:balance}
+.dash section h2,.cabeza h1{text-transform:none;letter-spacing:0}
+h2{font-size:clamp(1.75rem,3vw,2.5rem);margin-bottom:var(--s2)}
+.over-info h1,.habla h1{font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:var(--s2)}
+.over-info p{font-size:1.0625rem;max-width:52ch;margin-bottom:var(--s3)}
+.pill-info,.side-title,.field-label,.dato small,.retrato p{text-transform:none;letter-spacing:0;font-size:14px}
+header{padding-block:var(--s2);padding-inline:var(--margen)}
+.stage-top,.stage-bottom{left:var(--margen);right:var(--margen)}
+.stage-bottom{bottom:var(--s6)}
+.pad{max-width:1360px;padding:var(--s12) var(--margen)}
+.tools{margin-bottom:var(--s6);align-items:flex-end}
+.tools p{font-size:16px!important}
+.grid{gap:var(--s8) var(--s4);grid-template-columns:repeat(12,1fr)}
+.grid>*{grid-column:span 6}
+.grid>.card:first-child:nth-last-child(odd){grid-column:1/-1}
+.grid>.card:first-child:nth-last-child(odd) .card-media{aspect-ratio:21/9}
+.card,.card:hover{background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+.card-media{border-radius:4px;aspect-ratio:4/3}
+.card-body{padding:var(--s3) 0 0}
+.card-body b{font-size:1.75rem;margin-bottom:var(--s1)}
+.card-meta{font-size:15px;border-top:1px solid var(--ln);padding-top:var(--s2)}
+.historia{padding:var(--s12) var(--s3)}
+.habla{padding:var(--s8) var(--margen)}
+@media(max-width:800px){.grid>*,.grid>.card:first-child:nth-last-child(odd){grid-column:1/-1}.grid>.card .card-media{aspect-ratio:4/3!important}.pad{padding-block:var(--s8)}.stage-bottom{bottom:var(--s2)}}
+
+/* ===== Galería (guía Apple de awesome-design-md, colores MJ) ===== */
+body,h1,h2,h3,.brand-caps,.card-body b{font-family:-apple-system,BlinkMacSystemFont,'Instrument Sans',system-ui,sans-serif}
+body{font-size:17px;line-height:1.47;letter-spacing:-.01em}
+h1,h2,h3,.card-body b,.over-info h1,.habla h1{font-weight:600;line-height:1.08;letter-spacing:-.015em}
+header{min-height:56px;padding-block:6px}
+header a:not(.logo)::before,#tema::before{display:none}
+header a:not(.logo),#tema{font-size:13px}
+.pad{max-width:none;padding:0}
+.tools{margin:0;padding:80px var(--margen) 48px;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.grid{display:flex;flex-direction:column;gap:12px}
+.card,.card:hover{display:flex;flex-direction:column;align-items:center;text-align:center;border:0;border-radius:0;padding:80px var(--margen);background:var(--card)}
+.card:nth-child(even){background:#0f1823;color:#f2f4f5}
+.card-body{order:-1;padding:0 0 48px}
+.card-body b{font-size:clamp(2rem,4vw,3rem);color:inherit;margin-bottom:12px}
+.card-meta{border:0;padding:0;flex-direction:column-reverse;align-items:center;gap:20px;color:inherit;font-size:19px}
+.card-meta>span:first-child{background:#c8973f;color:#0f1823;border-radius:99px;padding:11px 22px;font-size:17px}
+.card-link{color:inherit;font-size:21px;font-weight:400}
+.card-media{width:min(1100px,100%);aspect-ratio:16/9!important;border-radius:18px;box-shadow:3px 5px 30px #0004}
+.card-badge{display:none}
+.main-btn,.wa,footer .next{box-shadow:none;justify-content:center;padding:11px 24px!important;min-height:44px;font-weight:400;font-size:17px}
+.main-btn::after,.wa::after,footer .next::after{display:none}
+@media(max-width:700px){.card,.card:hover{padding:48px 16px}.tools{padding:48px 16px 32px}.card-body{padding-bottom:32px}.card-media{aspect-ratio:4/3!important;border-radius:12px}}
+
+/* ===== Movimiento: breve, con propósito y opcional ===== */
+:root{--salida:cubic-bezier(.23,1,.32,1)}
+button,.btn{transition:transform .14s var(--salida),background-color .2s ease,color .2s ease}
+button:active,.btn:active,.card:active .card-media{transform:scale(.98)}
+.card-media{transition:transform .2s var(--salida)}
+.card-media img{transition:transform .6s var(--salida)}
+@media(hover:hover){.card:hover .card-media img{transform:scale(1.02)}}
+.avance{position:fixed;left:0;top:0;height:3px;width:100%;background:#c8973f;transform-origin:left;transform:scaleX(0);z-index:60;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.card-media{animation:abrir linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+@keyframes abrir{from{clip-path:inset(8% 6% round 18px)}to{clip-path:inset(0 round 18px)}}
+}}
 </style>
 </head>
 <body>
@@ -1496,7 +1560,7 @@ const DEMOS = [
     "pins": []
    }
   ],
-  "rooms": [],
+  "rooms": [{"name":"Oficina abierta","dayUrl":"img/b-oficina1.jpg","info":"Puestos de trabajo junto al ventanal de doble altura, con vegetación y estructura metálica a la vista."},{"name":"Mezzanina de oficinas","dayUrl":"img/b-oficina2.jpg","info":"Área de trabajo y sala de reuniones con pasillo de listones de madera."},{"name":"Recepción y despachos","dayUrl":"img/b-oficina3.jpg","info":"Despachos y sala de juntas acristalados junto a la recepción."}],
   "plans": [
    {
     "name": "Implantación",
@@ -1646,12 +1710,12 @@ function home() {
 
   viewer.stage.append(
     el('div', { className: 'stage-top' },
-      el('div', { className: 'pill-info', textContent: `PROYECTO DESTACADO · ${first.name}` }),
+      el('div', { className: 'pill-info', textContent: `Proyecto destacado: ${first.name}` }),
       el('div', { className: 'stage-tools' }, viewer.compareBtn)
     ),
     el('div', { className: 'stage-bottom' },
       el('div', { className: 'over-info' },
-        el('h1', { textContent: 'TU PROYECTO, ANTES DE CONSTRUIRLO' }),
+        el('h1', { textContent: 'Tu proyecto, antes de construirlo' }),
         descEl,
         el('div', { className: 'btn-row' },
           el('a', { className: 'btn main-btn', href: `#p-${first.id}-exterior`, textContent: `Recorrer ${first.name}` })
@@ -1963,7 +2027,7 @@ function planos(p) {
     renderUploadedPlan(0);
     wrap.append(
       el('div', { className: 'plan-header' },
-        el('h2', { style: 'margin:0', textContent: `PLANOS ARQUITECTÓNICOS · ${p.name}` }),
+        el('h2', { style: 'margin:0', textContent: `Planos de ${p.name}` }),
         el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
           ...tabs,
           el('button', { type: 'button', textContent: 'Pantalla completa ⤢', onclick: () => openFullscreenViewer({ dayUrl: uploadedPlans[pIdx].url, name: uploadedPlans[pIdx].name }, `${p.name} · Plano`, 0) })
@@ -2144,7 +2208,7 @@ function carpeta(p) {
     g.append(el('p', { style: 'color:var(--mut)', textContent: 'Cuando publiques planos PDF, memorias o láminas adicionales, aparecerán en esta carpeta.' }));
   }
   return el('div', { className: 'pad' },
-    el('h2', { textContent: `CARPETA TÉCNICA · ${p.name}` }),
+    el('h2', { textContent: `Carpeta técnica de ${p.name}` }),
     el('p', { style: 'color:var(--mut);margin-bottom:24px', textContent: 'Documentación oficial del expediente disponible para consulta y descarga pública.' }),
     g
   );
@@ -2196,11 +2260,11 @@ function contacto() {
   return el('div', { className: 'contacto' },
     el('div', { className: 'retrato' },
       foto,
-      el('h2', { textContent: 'MARCOS JIMENEZ' }),
+      el('h2', { textContent: 'Marcos Jimenez' }),
       el('p', { textContent: 'Proyectos y obra' })
     ),
     el('div', { className: 'habla' },
-      el('h1', { textContent: 'HABLEMOS DE TU PRÓXIMO PROYECTO' }),
+      el('h1', { textContent: 'Hablemos de tu próximo proyecto' }),
       el('p', { style: 'color:var(--mut)', textContent: 'Selecciona el tipo de encargo y envíame un mensaje directo por WhatsApp:' }),
       el('div', { className: 'chips' }, ...chips),
       idea,
@@ -2262,11 +2326,11 @@ function buildPanelUI() {
   const manageList = el('div');
   function renderManageProjects() {
     manageList.textContent = '';
-    if (!items.length) {
+    if (!all().length) {
       manageList.append(el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Farcito Airport y Belimar vienen incluidos en la web. Aquí aparecerán los que publiques.' }));
       return;
     }
-    for (const proj of items) {
+    for (const proj of all()) {
       manageList.append(el('div', { className: 'proj-manage-row' },
         el('div', {},
           el('strong', { textContent: proj.name }),
@@ -2277,16 +2341,17 @@ function buildPanelUI() {
           el('button', {
             className: 'ghost-btn',
             type: 'button',
-            textContent: 'Cargar para editar',
+            textContent: 'Editar imágenes',
             onclick: () => loadProjectIntoEditor(proj)
           }),
           el('button', {
             className: 'ghost-btn',
             type: 'button',
-            textContent: 'Eliminar',
+            textContent: DEMOS.some(d => d.id === proj.id) ? 'Restaurar original' : 'Eliminar',
+            hidden: !items.some(x => x.id === proj.id),
             onclick: async e => {
               const b = e.currentTarget;
-              if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Toca otra vez para eliminar'; return; }
+              if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Toca otra vez para confirmar'; return; }
               if (sb) {
                 const { data, error } = await sb.from('projects').delete().eq('id', proj.id).select();
                 if (error || !data.length) { b.textContent = 'No se pudo eliminar'; return; }
@@ -2455,7 +2520,7 @@ function buildPanelUI() {
     roomsState.forEach((rm, idx) => {
       const daySlot = createImageSlot('Imagen', 'Render o foto del ambiente', (f, u) => { rm.dayFile = f; rm.dayUrl = u; }, rm.dayUrl);
       const lvlSelect = el('select', { onchange: e => { rm.level = e.target.value; } },
-        ...['PLANTA BAJA', 'PLANTA ALTA', 'TERRAZA / EXTERIOR', 'SUBSUELO'].map(l => el('option', { value: l, textContent: l, selected: rm.level === l }))
+        ...['INTERIOR', 'PLANTA BAJA', 'PLANTA ALTA', 'TERRAZA / EXTERIOR', 'SUBSUELO'].map(l => el('option', { value: l, textContent: l, selected: rm.level === l }))
       );
 
       roomsListEl.append(el('div', { className: 'pair-card' },
@@ -2504,15 +2569,17 @@ function buildPanelUI() {
     for (const f of plansInput.files) {
       plansState.push({ title: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), file: f, url: URL.createObjectURL(f) });
     }
-    plansPreview.replaceChildren(...plansState.map(pl => el('span', { style: 'font-size:12px;padding:4px 9px;background:var(--card);border:1px solid var(--ln);border-radius:3px', textContent: `Plano: ${pl.title}` })));
+    chipsDe(plansPreview, plansState, x => x.title);
   };
 
   const docsPreview = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px' });
   const docsInput = el('input', { type: 'file', accept: 'image/*,video/*,.pdf', multiple: true });
   docsInput.onchange = () => {
     for (const f of docsInput.files) docsFiles.push(f);
-    docsPreview.replaceChildren(...docsFiles.map(f => el('span', { style: 'font-size:12px;padding:4px 9px;background:var(--card);border:1px solid var(--ln);border-radius:3px', textContent: f.name || 'Archivo' })));
+    chipsDe(docsPreview, docsFiles, x => x.name || 'Archivo');
   };
+
+  const chipsDe = (caja, lista, nombre) => caja.replaceChildren(...lista.map((x, i) => el('button', { type: 'button', textContent: `${nombre(x)} ✕`, title: 'Quitar', onclick: () => { lista.splice(i, 1); chipsDe(caja, lista, nombre); } })));
 
   // Cargar proyecto existente en el editor para añadir o corregir vistas Día/Noche
   function loadProjectIntoEditor(proj) {
@@ -2532,12 +2599,14 @@ function buildPanelUI() {
     renderViewsBuilder();
 
     roomsState = getRooms(proj).map(r => ({
-      title: r.name, level: r.level || 'PLANTA BAJA', info: r.info || '', dayFile: null, dayUrl: r.dayUrl, nightFile: null, nightUrl: r.nightUrl || ''
+      title: r.name, level: r.level || 'INTERIOR', info: r.info || '', dayFile: null, dayUrl: r.dayUrl, nightFile: null, nightUrl: r.nightUrl || ''
     }));
     renderRoomsBuilder();
 
     plansState = (proj.plans || (proj.plan ? [proj.plan] : [])).map(pl => ({ title: pl.name || 'Planta', file: null, url: pl.url }));
     docsFiles = [...(proj.files || [])];
+    chipsDe(plansPreview, plansState, x => x.title);
+    chipsDe(docsPreview, docsFiles, x => x.name || 'Archivo');
     publishBtn.textContent = `Actualizar proyecto "${proj.name}"`;
     wrap.scrollIntoView({ behavior: 'smooth' });
   }
@@ -2939,6 +3008,40 @@ function vestirPanel() {
 }
 new MutationObserver(vestirPanel).observe($('m'), { childList: true });
 vestirPanel();
+
+// --- Experiencia: avance de lectura, flechas, deslizar y fundido entre vistas ---
+const barra = el('div', { className: 'avance' });
+document.body.append(barra);
+const main = $('m');
+main.addEventListener('scroll', () => { barra.style.transform = `scaleX(${main.scrollTop / Math.max(1, main.scrollHeight - main.clientHeight)})`; }, { passive: true });
+addEventListener('hashchange', () => { barra.style.transform = 'scaleX(0)'; });
+const paso = d => {
+  const b = [...main.querySelectorAll('.filmstrip .thumb-btn, .side .room-item')];
+  if (!b.length) return;
+  const i = b.findIndex(x => x.ariaPressed === 'true');
+  const n = b[(i + d + b.length) % b.length];
+  n.click();
+  n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+};
+addEventListener('keydown', e => {
+  if (document.querySelector('.lightbox') || e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowRight') paso(1);
+  if (e.key === 'ArrowLeft') paso(-1);
+});
+let toque = null;
+main.addEventListener('touchstart', e => {
+  toque = e.touches.length === 1 && e.target.closest('.viewer-stage') && !e.target.closest('button, a, input') ? e.touches[0] : null;
+}, { passive: true });
+main.addEventListener('touchend', e => {
+  if (!toque) return;
+  const x = e.changedTouches[0].clientX - toque.clientX, y = e.changedTouches[0].clientY - toque.clientY;
+  if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 1.5) paso(x < 0 ? 1 : -1);
+  toque = null;
+});
+document.addEventListener('load', e => {
+  if (e.target.matches?.('.frame-layer img') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    e.target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+}, true);
 </script>
 </body>
 </html>
