@@ -6,7 +6,7 @@ grant select on public.projects to anon, authenticated;
 grant insert, update, delete on public.projects to authenticated;
 
 create or replace function public.es_autor() returns boolean language sql stable
-as $$ select (auth.jwt() ->> 'email') = 'TU_CORREO@ejemplo.com' $$;
+as $$ select (auth.jwt() ->> 'email') = 'arq.jimenezmarcos@gmail.com' $$;
 
 drop policy if exists "ver proyectos" on public.projects;
 drop policy if exists "solo autor crea" on public.projects;

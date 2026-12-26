@@ -1172,7 +1172,7 @@ input,textarea{border-radius:10px}input[type=search]{border-radius:99px;padding:
   </a>
   <a href="#inicio">Proyectos</a>
   <a href="#contacto">Contacto</a>
-  <a href="#subir" id="nsub">Mi panel</a>
+  <a href="#subir" id="nsub" style="display:none">Mi panel</a>
   <button id="tema" type="button"></button>
 </header>
 
@@ -1185,8 +1185,8 @@ input,textarea{border-radius:10px}input[type=search]{border-radius:99px;padding:
 // 1) CONFIGURACIÓN SUPABASE (100% COMPATIBLE CON supabase.sql)
 // Pega aquí SUPABASE_URL y SUPABASE_ANON_KEY (Settings > API > anon public).
 // ============================================================================
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
+const SUPABASE_URL = 'https://rcudemcgezciaefkuihi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable__Yt7YIj-_T4luzqiKJ8b1w_vYJkcMrh';
 const sb = SUPABASE_URL && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null;
 
@@ -2860,6 +2860,7 @@ async function loadFromSupabase() {
 if (sb) {
   sb.auth.onAuthStateChange((e, s) => {
     session = s;
+    $("nsub").style.display = s ? "" : "none";
     if (location.hash === '#subir') render();
   });
   loadFromSupabase();
