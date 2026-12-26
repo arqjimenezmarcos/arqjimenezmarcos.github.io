@@ -1267,6 +1267,70 @@ textarea{resize:vertical;max-width:100%;min-height:96px;max-height:320px}
 .quien .q-fin{text-align:center}
 #idioma{background:transparent;border:1.5px solid var(--ln);font-size:13px;font-weight:600;min-width:52px}
 @media(max-width:700px),(max-height:560px){header #idioma{order:1;padding:8px 10px}.historia{grid-template-columns:1fr}.contacto{grid-template-columns:minmax(0,1fr)}}
+#idioma{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 6px 5px 10px}
+#idioma svg{width:17px;height:17px;flex:none}
+#idioma span{font-size:11.5px;padding:2px 7px;border-radius:99px;color:var(--mut)}
+#idioma span.on{background:var(--ocre);color:var(--noche)}
+.mas{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.mas li{border-top:3px solid #c8973f;padding-top:10px}.mas p{color:var(--mut)}
+.trayectoria{max-width:1420px;margin:0 auto;padding:24px 4vw 80px}
+.trayectoria h2{margin-top:36px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.skills h3{color:var(--ac);margin-bottom:6px}
+.certs{list-style:none;padding:0;columns:2 340px;column-gap:40px}
+.certs li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--ln)}
+.certs b{display:block;font-weight:600}.certs small{color:var(--mut)}.certs a{color:var(--ac);margin-left:8px}
+.trayectoria summary{cursor:pointer;padding:14px 0;color:var(--ac);font-weight:600}
+.valor{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.valor article{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:99px 99px 8px 8px/70px 70px 8px 8px;padding:48px 24px 22px;text-align:center}
+.valor h3{font-size:18px;text-transform:none;letter-spacing:0}.valor p{color:var(--mut)}.valor small{margin-top:auto;color:var(--ac);font-weight:600}
+.cinta{overflow:hidden;margin-top:32px;padding:16px 0;border-block:1px solid var(--ln);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cinta>div{display:flex;width:max-content;animation:cinta 70s linear infinite}.cinta span{padding-right:56px;font-size:22px;font-weight:600;color:var(--mut)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.certs.destacadas{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.certs.destacadas li{background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--ocre);border-radius:4px;padding:18px 22px}
+.sellos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.sellos li{border:1px solid var(--ln);border-radius:6px;padding:14px 16px}.sellos b,.sellos small{display:block}.sellos small{color:var(--mut)}
+.valor article,.sellos li,.certs.destacadas li{transition:translate .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.valor article:hover,.sellos li:hover,.certs.destacadas li:hover{translate:0 -5px;border-color:var(--ocre)}
+.card-media{position:relative}
+.card-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff4 50%,transparent 65%) 150% 0/250% 100% no-repeat;transition:background-position .9s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+main{animation-duration:.6s!important;animation-timing-function:cubic-bezier(.2,.8,.2,1)!important}
+.rv{opacity:0;translate:0 36px}
+.rv.visto{opacity:1;translate:0 0;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.8,.2,1)!important}
+@media(prefers-reduced-motion:reduce){main,.cinta>div{animation:none!important}.card-media img,.card-media::after{transition:none!important}}
+/* Fotos de proyecto quietas bajo el puntero */
+.card-media::after{content:none!important}
+.card-media::before{content:"";position:absolute;inset:16px;z-index:2;pointer-events:none;border:1.5px solid var(--ocre);clip-path:inset(0 100% 100% 0);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
+a:hover .card-media::before,a:focus-visible .card-media::before{clip-path:inset(0)}
+@supports(animation-timeline:view()){.grid .card-media{view-timeline-name:--foto}.grid .card-media img{animation:paralaje linear both;animation-timeline:--foto}@keyframes paralaje{from{translate:0 -4%;scale:1.1}to{translate:0 4%;scale:1.1}}}
+.grid a:hover .card-media img,.servicios a:hover .card-media img,.card:hover .card-media img{transform:none!important}
+/* Valor: una tarjeta principal y cuatro de apoyo */
+.valor{grid-template-columns:repeat(4,1fr)}
+.valor article{position:relative;overflow:hidden;text-align:left;align-items:flex-start;border-radius:8px;padding:26px 24px}
+.valor article:first-child{grid-area:span 2/span 2;justify-content:flex-end;padding:40px;background:#2f5d86;color:#f2f4f5}
+.valor article:first-child h3{font-size:clamp(28px,3.4vw,46px);line-height:1.05}.valor article:first-child p{font-size:19px;color:#f2f4f5}
+.valor article:first-child::after{content:"";position:absolute;right:-30px;top:-20px;width:210px;height:260px;border:30px solid #8fb0cc55;border-top-color:#c8973f;border-radius:999px 999px 0 0;border-bottom:0}
+.valor i{width:42px;height:42px;margin-bottom:auto;transition:translate .4s}.valor i svg{width:100%;height:100%}
+.valor article:hover i,.valor article:focus i{translate:0 -4px}
+.valor article:hover i path,.valor article:focus i path{stroke-dasharray:1.01;animation:trazar .9s ease both}
+.valor article::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ocre);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.valor article:hover::before,.valor article:focus::before{transform:scaleX(1)}
+.pildoras{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pildoras span{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:3px 10px;opacity:.85}
+.cinta:hover>div{animation-play-state:paused}.cinta span{transition:opacity .25s,color .25s;border-bottom:3px solid transparent}
+.cinta .filtrando span{opacity:.25}.cinta .filtrando span.activa{opacity:1;color:var(--tx);border-color:var(--ocre)}
+.trayectoria>h2:not(:first-child)::before{content:"";display:block;width:56px;height:4px;background:var(--ocre);margin:24px 0 18px}
+@media(max-width:900px){.valor{grid-template-columns:1fr 1fr}.valor article:first-child{grid-area:auto/1/auto/-1;min-height:300px}}
+@media(max-width:560px){.valor{grid-template-columns:1fr}}
+/* Aire entre bloques y barra de planos */
+.quien>section{padding-block:clamp(56px,8vw,104px)}
+.quien h2,.trayectoria h2{margin-bottom:28px}.mas,.servicios{gap:40px}.mas{margin-top:56px}
+.trayectoria{padding-block:72px 112px}.cinta{margin-top:48px}.trayectoria details{margin-top:28px}
+.plan-header{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:32px}
+.plan-header>*:last-child{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.plan-header button:last-child{margin-left:auto;background:transparent;border-color:var(--ocre)}
+.pad:has(>.plan-header){width:100%;padding:40px clamp(20px,4vw,64px) 72px!important}
 </style>
 </head>
 <body>
@@ -2372,7 +2436,7 @@ function contacto() {
     el('b', { textContent: v })
   );
 
-  return el('div', { className: 'contacto' },
+  return el('div', {}, el('div', { className: 'contacto' },
     el('div', { className: 'retrato' },
       foto,
       el('h2', { textContent: 'Marcos Jiménez' }),
@@ -2393,7 +2457,100 @@ function contacto() {
       row('Correo electrónico', c.correo, 'mailto:' + c.correo),
       c.instagram ? row('Instagram', '@' + c.instagram, 'https://instagram.com/' + c.instagram) : null
     )
-  );
+  ), trayectoria());
+}
+
+const VALOR = [
+  ['Decide viendo', 'Aprueba materiales y luz antes de gastar en obra.', 'SketchUp, 3ds Max, Twinmotion', 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+  ['Proyectos coordinados', 'Los choques se corrigen en el modelo, no en la obra.', 'Revit, Navisworks, Tekla BIMsight', 'M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5'],
+  ['Planos listos para obra', 'Planos claros que evitan dudas al construir.', 'AutoCAD, Civil 3D, InfraWorks', 'M3 21V3l18 18zM7 17v-4l4 4z'],
+  ['Diseño a la medida', 'Muebles y espacios ajustados a tus medidas.', 'Rhino, Grasshopper', 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 7L5 21M13 7l6 14M8 15h8'],
+  ['Mirada de territorio', 'Conoce el terreno antes de decidir.', 'ArcGIS Pro', 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15']
+];
+const HERRAMIENTAS = ['AutoCAD', 'Revit', 'Civil 3D', 'Navisworks', 'InfraWorks', 'SketchUp', 'Rhino', 'Grasshopper', '3ds Max', 'Twinmotion', 'ArcGIS Pro'];
+const CERTS = [
+  { titulo: 'Civil 3D 2026: Vialidad', entidad: 'Autodesk Authorized Training Center (Abstract)', anio: '2026' },
+  { titulo: 'Diseño, mercadeo y evaluación de proyectos para el desarrollo local', entidad: 'UCAB y Fundación Konrad Adenauer', anio: '2025' },
+  { titulo: 'AutoCAD Avanzado (presentación de proyectos)', entidad: 'FPI y CIENE', anio: '2022' },
+  { titulo: 'Beca Universitaria (reconocimiento académico)', entidad: 'Alcaldía de Maneiro', anio: '' }
+];
+const CURSOS = [['Revit', 'Avanzado, familias e interiorismo'], ['Grasshopper', '4 certificaciones'], ['SketchUp', '3 certificaciones'], ['3ds Max', '2026 y Twinmotion'], ['Rhino', 'Rhino 7 y análisis'], ['Navisworks', 'Avanzado'], ['InfraWorks', 'Avanzado'], ['ArcGIS Pro', 'Fundamentos'], ['Tekla BIMsight', 'Coordinación BIM'], ['Sostenibilidad', 'Fundamentos'], ['Diseño gráfico', 'Diseño de logos']];
+let certs = [];
+const certItem = c => el('li', {}, el('b', { textContent: c.titulo }),
+  el('small', { textContent: [c.entidad, c.anio].filter(Boolean).join(', ') }),
+  /^https:/.test(c.url || '') ? el('a', { href: c.url, target: '_blank', rel: 'noopener', textContent: 'Ver' }) : null);
+function trayectoria() {
+  return el('section', { className: 'trayectoria' },
+    el('h2', { textContent: 'Lo que aporto a tu proyecto' }),
+    valorConCinta(),
+    el('h2', { textContent: 'Certificaciones' }),
+    el('ul', { className: 'certs destacadas' }, ...[...certs, ...CERTS].map(certItem)),
+    el('details', {}, el('summary', { textContent: 'Más certificaciones' }),
+      el('ul', { className: 'sellos' }, ...CURSOS.map(([t, n]) => el('li', {}, el('b', { textContent: t }), el('small', { textContent: n }))))));
+}
+
+function valorConCinta() {
+  const fila = el('div', { translate: false }, ...[...HERRAMIENTAS, 'Tekla BIMsight', ...HERRAMIENTAS, 'Tekla BIMsight'].map(t => el('span', { textContent: t })));
+  const tarjetas = VALOR.map(([titulo, texto, progs, d]) => {
+    const lista = progs.split(', ');
+    const icono = el('i', { ariaHidden: 'true' });
+    icono.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path pathLength="1" d="${d}"/></svg>`;
+    const art = el('article', { tabIndex: 0 }, icono, el('h3', { textContent: titulo }), el('p', { textContent: texto }),
+      el('div', { className: 'pildoras', translate: false }, ...lista.map(t => el('span', { textContent: t }))));
+    const marcar = on => {
+      fila.classList.toggle('filtrando', on);
+      [...fila.children].forEach(x => x.classList.toggle('activa', on && lista.includes(x.textContent)));
+    };
+    art.onpointerenter = art.onfocus = () => marcar(true);
+    art.onpointerleave = art.onblur = () => marcar(false);
+    return art;
+  });
+  return el('div', {}, el('div', { className: 'valor' }, ...tarjetas), el('div', { className: 'cinta', ariaHidden: 'true' }, fila));
+}
+
+function seccionCerts() {
+  const campo = (ph, type = 'text') => el('input', { type, placeholder: ph });
+  const titulo = campo('Nombre de la certificación'), entidad = campo('Institución'), anio = campo('Año'), url = campo('Enlace https (opcional)', 'url');
+  const file = el('input', { type: 'file', accept: 'image/*,application/pdf' });
+  const msg = el('p', { role: 'status' }), lista = el('ul', { className: 'certs' });
+  const pintar = () => lista.replaceChildren(...certs.map(c => {
+    const li = certItem(c);
+    li.append(el('button', { type: 'button', textContent: 'Eliminar', onclick: async () => {
+      if (sb) {
+        const { data, error } = await sb.from('projects').delete().eq('id', c.id).select();
+        if (error || !data.length) { msg.textContent = 'No se pudo eliminar.'; return; }
+      }
+      certs = certs.filter(x => x !== c); pintar();
+    } }));
+    return li;
+  }));
+  const boton = el('button', { type: 'button', className: 'main-btn', textContent: 'Agregar certificación', onclick: async () => {
+    if (!titulo.value.trim()) { msg.textContent = 'Escribe el nombre de la certificación.'; return; }
+    boton.disabled = true;
+    const c = { id: 'perfil-cert-' + Date.now(), titulo: titulo.value.trim(), entidad: entidad.value.trim(), anio: anio.value.trim(), url: url.value.trim() };
+    try {
+      const f = file.files[0];
+      if (f && sb) {
+        const path = c.id + '.' + f.name.split('.').pop().toLowerCase();
+        const up = await sb.storage.from('proyectos').upload(path, f, { contentType: f.type });
+        if (up.error) throw up.error;
+        c.url = sb.storage.from('proyectos').getPublicUrl(path).data.publicUrl;
+      }
+      if (sb) {
+        const { id, ...data } = c;
+        const r = await sb.from('projects').insert({ id, data });
+        if (r.error) throw r.error;
+      }
+      certs.unshift(c); pintar();
+      [titulo, entidad, anio, url, file].forEach(i => { i.value = ''; });
+      msg.textContent = 'Certificación agregada.';
+    } catch (e) { msg.textContent = 'No se pudo guardar. Revisa tu sesión y el archivo.'; }
+    boton.disabled = false;
+  } });
+  pintar();
+  return el('section', {}, el('h2', { textContent: 'Mis certificaciones' }),
+    el('p', { textContent: 'El archivo será público: tapa tu cédula antes de subirlo.' }),
+    el('div', { className: 'campos' }, titulo, entidad, anio, url, file), boton, msg, lista);
 }
 
 // ============================================================================
@@ -2945,6 +3102,7 @@ function buildPanelUI() {
     )
   );
 
+  wrap.append(seccionCerts());
   return wrap;
 }
 
@@ -2987,14 +3145,18 @@ function estudio() {
       identidad()),
     el('section', {}, el('h2', { textContent: 'Qué hago por ti' }),
       el('div', { className: 'servicios' },
-        servicio('Diseño', 'Casas, locales, remodelaciones e interiores pensados para tu terreno y tu forma de usarlos.', 'img/f-salon.jpg', '#p-farcito-recorrido'),
-        servicio('Planos', 'Arquitectura, estructura, instalaciones sanitarias y eléctricas.', 'img/b-plano2.jpg', '#p-belimar-planos'),
-        servicio('Imágenes 3D', 'Ves espacios, materiales y luz antes de gastar en obra.', 'img/b-jardin.jpg', '#p-belimar-modelo'))),
+        servicio('Modelado 3D y renderizado', 'Espacios, materiales y luz antes de construir. Como en Farcito Airport.', 'img/f-salon.jpg', '#p-farcito-recorrido'),
+        servicio('Planos y digitalización', 'Dibujo planos nuevos y paso a digital los que tienes en papel.', 'img/b-plano2.jpg', '#p-belimar-planos'),
+        servicio('Diseño y remodelación', 'Casas, locales e interiores pensados para tu espacio y tu forma de usarlo.', 'img/b-jardin.jpg', '#p-belimar-modelo')),
+      el('ul', { className: 'mas' },
+        item('Construcción y remodelación de obra', 'Llevamos la propuesta del plano a la realidad.'),
+        item('Muebles, cocinas y armarios', 'Modelado 3D y renderizado de cada pieza antes de fabricarla.'),
+        item('Videos de visualización', 'Recorridos y animaciones a partir de los renders.'))),
     el('section', {}, el('h2', { textContent: 'Cómo trabajamos' }),
       el('ol', {},
         item('Conversamos', 'Me cuentas qué necesitas, dónde y en qué plazo.'),
         item('Lo ves', 'Te presento la propuesta en imágenes y la ajustamos.'),
-        item('Recibes los planos', 'Quedan listos para llevar a obra.'))),
+        item('Entregamos lo que pediste', 'Planos, visualizaciones u obra ejecutada, según tu encargo.'))),
     el('section', { className: 'q-fin' }, el('h2', { textContent: '¿Construimos el tuyo?' }),
       el('a', { className: 'btn main-btn', href: '#contacto', textContent: 'Conversemos' })));
 }
@@ -3069,6 +3231,7 @@ async function loadFromSupabase() {
   const orden = data.find(r => r.id.startsWith('perfil-orden-'));
   if (orden) primero = orden.data.primero;
   if (yo && yo.data?.foto) CONTACTO.foto = yo.data.foto;
+  certs = data.filter(r => r.id.startsWith('perfil-cert-')).map(r => ({ ...r.data, id: r.id }));
   items = data.filter(r => !r.id.startsWith('perfil-')).map(r => ({ ...r.data, id: r.id }));
   render();
 }
@@ -3189,9 +3352,27 @@ vestirPanel();
 
 // --- Idioma: textos fijos a mano; lo que publiques en español se traduce solo ---
 const EN = {"Proyectos": "Projects", "El estudio": "The studio", "Contacto": "Contact", "Mi panel": "My panel", "Música": "Music", "Modo claro": "Light mode", "Modo oscuro": "Dark mode", "PROYECTOS Y OBRA": "DESIGN & CONSTRUCTION", "Proyectos y obra": "Design & construction", "Tu proyecto, antes de construirlo": "Your project, before it's built", "Recorre cada proyecto vista por vista.": "Explore each project view by view.", "Buscar proyecto…": "Search projects…", "Buscar proyecto": "Search projects", "No se encontraron proyectos con ese criterio.": "No projects match your search.", "Ver proyecto": "View project", "Conoce su historia": "Read its story", "Exterior": "Exterior", "EXTERIOR": "EXTERIOR", "Vistas": "Views", "Planos": "Drawings", "Recorrido": "Walkthrough", "Carpeta": "Files", "Conversemos": "Let's talk", "Pantalla completa ⤢": "Full screen ⤢", "Ver en Planos": "See drawings", "Cerrar ✕": "Close ✕", "Ambiente anterior": "Previous room", "Ambiente siguiente": "Next room", "La historia": "The story", "El problema": "The problem", "La respuesta": "The answer", "La forma": "The form", "La razón de fondo": "The deeper reason", "En Nueva Esparta faltan espacios para reciclar y transformar plástico.": "Nueva Esparta lacks places to recycle and transform plastic.", "Una sola planta en El Piache que recibe, recicla y fabrica. El material no tiene que salir del conjunto para volver a ser útil.": "A single plant in El Piache that collects, recycles and manufactures. Material never has to leave the site to become useful again.", "Un volumen central más alto ordena el conjunto. Los paneles azules filtran el sol y la nave lleva paneles solares.": "A taller central volume organizes the complex. Blue panels filter the sun and the main hall carries solar panels.", "También recibe visitas guiadas, para que reciclar se vea y se aprenda. La botella escultórica lo anuncia desde fuera.": "It also hosts guided visits, so recycling can be seen and learned. The sculptural bottle announces it from outside.", "Ve tu obra antes de construirla": "See your building before you build it", "Arquitectura desde La Asunción, Nueva Esparta. Dibujo tu proyecto y te lo muestro en 3D para que decidas con claridad.": "Architecture from La Asunción, Nueva Esparta. I draw your project and show it to you in 3D so you can decide with clarity.", "Conversar sobre mi proyecto": "Talk about my project", "Qué hago por ti": "What I do for you", "Diseño": "Design", "Casas, locales, remodelaciones e interiores pensados para tu terreno y tu forma de usarlos.": "Homes, commercial spaces, remodels and interiors designed for your site and the way you use them.", "Arquitectura, estructura, instalaciones sanitarias y eléctricas.": "Architecture, structure, plumbing and electrical.", "Imágenes 3D": "3D imagery", "Ves espacios, materiales y luz antes de gastar en obra.": "See spaces, materials and light before spending on construction.", "Ver ejemplo": "See an example", "Cómo trabajamos": "How we work", "Conversamos": "We talk", "Me cuentas qué necesitas, dónde y en qué plazo.": "Tell me what you need, where and by when.", "Lo ves": "You see it", "Te presento la propuesta en imágenes y la ajustamos.": "I present the proposal in images and we refine it.", "Recibes los planos": "You get the drawings", "Quedan listos para llevar a obra.": "Ready to take to the building site.", "¿Construimos el tuyo?": "Shall we build yours?", "La M y la J se dibujan con arcos. El tramo ocre es la obra: cuando el dibujo se construye.": "The M and the J are drawn with arches. The ochre stroke is the build: when the drawing becomes real.", "Arquitecto": "Architect", "Hablemos de tu próximo proyecto": "Let's talk about your next project", "Selecciona el tipo de encargo y envíame un mensaje directo por WhatsApp:": "Pick the type of work and message me directly on WhatsApp:", "Casa nueva": "New home", "Remodelación": "Remodel", "Local comercial": "Commercial space", "Interiorismo": "Interiors", "Ubicación del terreno o inmueble, área aproximada, programa que necesitas y plazos…": "Location of the site or property, approximate area, what you need and timeline…", "Describe tu proyecto": "Describe your project", "Enviar consulta por WhatsApp": "Send inquiry on WhatsApp", "Teléfono / WhatsApp": "Phone / WhatsApp", "Correo electrónico": "Email"};
+Object.assign(EN, { 'Modelado 3D y renderizado': '3D modelling and rendering', 'Planos y digitalización': 'Drawings and digitising', 'Diseño y remodelación': 'Design and remodelling',
+  'Espacios, materiales y luz antes de construir. Como en Farcito Airport.': 'Spaces, materials and light before building, as in Farcito Airport.',
+  'Dibujo planos nuevos y paso a digital los que tienes en papel.': 'I draw new plans and digitise your paper ones.',
+  'Casas, locales e interiores pensados para tu espacio y tu forma de usarlo.': 'Homes, shops and interiors designed around your space and how you use it.',
+  'Construcción y remodelación de obra': 'Construction and renovation', 'Llevamos la propuesta del plano a la realidad.': 'We take the design from drawing to reality.',
+  'Muebles, cocinas y armarios': 'Furniture, kitchens and wardrobes', 'Modelado 3D y renderizado de cada pieza antes de fabricarla.': '3D modelling and rendering of each piece before it is made.',
+  'Videos de visualización': 'Visualisation videos', 'Recorridos y animaciones a partir de los renders.': 'Walkthroughs and animations from the renders.',
+  'Habilidades': 'Skills', 'Certificaciones': 'Certifications', 'BIM y CAD': 'BIM and CAD', 'Modelado 3D': '3D modelling', 'Visualización y diseño': 'Visualisation and design',
+  'Territorio y proyectos': 'Territory and projects', 'Más cursos en LinkedIn Learning': 'More courses on LinkedIn Learning', 'Ver': 'View' });
+Object.assign(EN, { 'Lo que aporto a tu proyecto': 'What I bring to your project', 'Proyectos coordinados': 'Coordinated projects', 'Planos listos para obra': 'Site-ready drawings', 'Decide viendo': 'Decide by seeing', 'Diseño a la medida': 'Made-to-measure design', 'Mirada de territorio': 'A view of the territory',
+  'Organizo el proyecto en BIM para detectar choques antes de que cuesten dinero en obra.': 'I organise the project in BIM to catch clashes before they cost money on site.',
+  'Dibujo, digitalizo y presento planos claros para construir.': 'I draw, digitise and present clear plans for construction.',
+  'Modelos, renders y videos para aprobar materiales y luz antes de invertir.': 'Models, renders and videos to approve materials and light before investing.',
+  'Formas, muebles y espacios ajustados con precisión a lo que necesitas.': 'Forms, furniture and spaces fitted precisely to what you need.',
+  'Analizo el lugar, su sostenibilidad y la viabilidad del proyecto.': 'I analyse the site, its sustainability and the project’s viability.',
+  'Más certificaciones': 'More certifications' });
+Object.assign(EN, { 'Aprueba materiales y luz antes de gastar en obra.': 'Approve materials and light before spending on site.', 'Los choques se corrigen en el modelo, no en la obra.': 'Clashes get fixed in the model, not on site.', 'Planos claros que evitan dudas al construir.': 'Clear drawings that avoid doubts during construction.', 'Muebles y espacios ajustados a tus medidas.': 'Furniture and spaces fitted to your measurements.', 'Conoce el terreno antes de decidir.': 'Know the land before deciding.' });
+Object.assign(EN, { 'Entregamos lo que pediste': 'We deliver what you asked for', 'Planos, visualizaciones u obra ejecutada, según tu encargo.': 'Drawings, visualisations or built work, depending on your commission.' });
 let idioma = 'es';
 try { idioma = localStorage.getItem('idioma') || 'es'; } catch (e) {}
-$('idioma').textContent = idioma === 'en' ? 'ES' : 'EN';
+$('idioma').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19-6-6-6-13 0-19"/></svg><span class="${idioma === 'en' ? '' : 'on'}">ES</span><span class="${idioma === 'en' ? 'on' : ''}">EN</span>`;
 $('idioma').ariaLabel = idioma === 'en' ? 'Ver en español' : 'View in English';
 $('idioma').onclick = () => {
   try { localStorage.setItem('idioma', idioma === 'en' ? 'es' : 'en'); } catch (e) {}
@@ -3250,6 +3431,41 @@ if (idioma === 'en') {
   pasar();
 }
 
+// --- Movimiento: aparición al desplazarse y entrada suave de imágenes ---
+for (const hoja of document.styleSheets) {
+  try {
+    for (const r of hoja.cssRules) {
+      const m = r.media?.mediaText || '';
+      if (m.includes('prefers-reduced-motion')) r.media.mediaText = m.includes('no-preference') ? 'all' : 'not all';
+    }
+  } catch (e) {}
+}
+if ('IntersectionObserver' in window) {
+  const curva = 'cubic-bezier(.2,.8,.2,1)';
+  const vista = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+    const n = e.target, espera = Math.min(i, 5) * 90;
+    vista.unobserve(n);
+    setTimeout(() => {
+      n.classList.add('visto');
+      n.querySelector('.card-media')?.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1100, easing: curva });
+      setTimeout(() => n.classList.remove('rv', 'visto'), 1000);
+    }, espera);
+  }), { threshold: .12 });
+  const vistos = new WeakSet();
+  const preparar = () => document.querySelectorAll('#m :is(.card, .servicios a, .mas li, .quien ol li, .trayectoria h2, .valor article, .certs li, .sellos li)').forEach(n => {
+    if (vistos.has(n) || n.closest('.panel')) return;
+    vistos.add(n);
+    n.classList.add('rv');
+    vista.observe(n);
+  });
+  new MutationObserver(preparar).observe($('m'), { childList: true, subtree: true });
+  preparar();
+  // Cada foto que carga o cambia entra con fundido y un leve acercamiento
+  document.addEventListener('load', e => {
+    if (e.target.tagName === 'IMG' && !e.target.closest('.panel')) e.target.animate([{ opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1 }], { duration: 900, easing: curva });
+  }, true);
+}
+
 // --- Experiencia: avance de lectura, flechas, deslizar y fundido entre vistas ---
 const barra = el('div', { className: 'avance' });
 document.body.append(barra);
@@ -3280,7 +3496,7 @@ main.addEventListener('touchend', e => {
   toque = null;
 });
 document.addEventListener('load', e => {
-  if (e.target.matches?.('.frame-layer img') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if (e.target.matches?.('.frame-layer img'))
     e.target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
 }, true);
 </script>
