@@ -1219,7 +1219,7 @@ function brandMarkSVG(size = 64, lightOnDark = true) {
 // ============================================================================
 function createSyncedDayNightViewer({ initialView, onTimeChange, initialHour = 0, allowCompare = true, compact = false }) {
   let current = initialView; // { dayUrl, nightUrl (opcional), name, desc }
-  let localHour = initialHour;
+  let localHour = 0;
   let compareActive = false;
   let curtainPct = 50;
 
@@ -1246,7 +1246,7 @@ function createSyncedDayNightViewer({ initialView, onTimeChange, initialHour = 0
     el('span', { className: 'split-knob', textContent: '◄ DÍA | NOCHE ►' })
   );
 
-  stack.append(dayLayer, duskTint, nightLayer);
+  stack.append(dayLayer);
   stage.append(stack, el('div', { className: 'stage-scrim' }), badgeDay, badgeNight, curtain);
 
   function syncSources(viewObj) {
@@ -1380,7 +1380,7 @@ function createSyncedDayNightViewer({ initialView, onTimeChange, initialHour = 0
 
   return {
     stage,
-    atmoControl,
+    atmoControl: null,
     compareBtn,
     setView: syncSources,
     setHour: setHourValue,
@@ -1414,234 +1414,125 @@ function openFullscreenViewer(viewObj, titleText, startHour = 0) {
 // suites en dormitorios, cocinas en cocinas y baños en baños.
 // ============================================================================
 const DEMOS = [
-  {
-    id: 'mjcasavictor',
-    name: 'Casa Víctor',
-    historia: 'Historia de ejemplo: la casa nació alrededor de una pregunta, cómo vivir junto al agua sin perder privacidad. Los voladizos dan sombra y la doble altura reúne a todos al final del día.',
-    area: '385 m² · 2 Niveles',
-    desc: 'Residencia contemporánea de doble altura en hormigón arquitectónico, voladizos profundos, carpintería negra piso-techo y terraza integrada a la piscina.',
-    day: { url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85' },
-    views3d: [
-      {
-        name: 'Fachada Principal y Acceso',
-        tag: 'Ángulo 01',
-        desc: 'Volumetría frontal de dos niveles con pórtico de doble altura, cochera integrada y jardines de acceso.',
-        dayUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Sala Doble Altura', t: 0, x: 46, y: 58 }, { label: 'Dormitorio Master', t: 3, x: 65, y: 34 }]
-      },
-      {
-        name: 'Pórtico y Voladizo Superior',
-        tag: 'Ángulo 02',
-        desc: 'Alero estructural que protege del asoleamiento directo y enmarca la galería social.',
-        dayUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Cocina con Isla', t: 1, x: 42, y: 54 }]
-      },
-      {
-        name: 'Terraza Social y Piscina',
-        tag: 'Ángulo 03',
-        desc: 'Espejo de agua longitudinal conectado con el comedor interior mediante paños corredizos.',
-        dayUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Comedor Integrado', t: 2, x: 54, y: 50 }]
-      },
-      {
-        name: 'Perspectiva Jardín Posterior',
-        tag: 'Ángulo 04',
-        desc: 'Relación de las terrazas privadas superiores y el solárium con el paisaje perimetral.',
-        dayUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Sala Principal', t: 0, x: 52, y: 56 }]
-      },
-      {
-        name: 'Corte Espacial Doble Altura',
-        tag: 'Ángulo 05',
-        desc: 'Perspectiva interior del vacío central que articula visualmente Planta Baja y Planta Alta.',
-        dayUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Baño Spa en Piedra', t: 4, x: 64, y: 46 }]
-      }
-    ],
-    rooms: [
-      {
-        name: 'Sala Principal Doble Altura',
-        dayUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85',
-        info: '48.5 m² · Porcelanato piedra gris mate · Cielorraso con fosa lumínica 2700K · Nogal natural',
-        level: 'PLANTA BAJA', x: 28, y: 58,
-        go: [{ t: 1, label: 'Ir a Cocina de Autor', x: 66, y: 52 }, { t: 2, label: 'Ir a Comedor Integrado', x: 40, y: 64 }]
-      },
-      {
-        name: 'Cocina de Autor con Isla',
-        dayUrl: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=2000&q=85',
-        info: '31.0 m² · Piedra sinterizada Calacatta · Herrajes negros satinados · Isla monolítica central',
-        level: 'PLANTA BAJA', x: 54, y: 34,
-        go: [{ t: 2, label: 'Pasar a Comedor Integrado', x: 74, y: 56 }, { t: 0, label: 'Volver a Sala Principal', x: 26, y: 54 }]
-      },
-      {
-        name: 'Comedor Integrado',
-        dayUrl: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=2000&q=85',
-        info: '34.8 m² · Mesa para 8 comensales en travertino · Luminaria lineal suspendida · Salida a terraza',
-        level: 'PLANTA BAJA', x: 76, y: 58,
-        go: [{ t: 3, label: 'Subir a Dormitorio Master', x: 78, y: 44 }, { t: 1, label: 'Ver Cocina de Autor', x: 34, y: 52 }]
-      },
-      {
-        name: 'Dormitorio Master',
-        dayUrl: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=2000&q=85',
-        info: '44.2 m² · Cabecero tapizado en lino · Paneles acanalados · Balcón privado hacia fachada principal',
-        level: 'PLANTA ALTA', x: 68, y: 46,
-        go: [{ t: 4, label: 'Entrar a Baño Spa en Piedra', x: 72, y: 54 }, { t: 0, label: 'Bajar a Sala Principal', x: 25, y: 60 }]
-      },
-      {
-        name: 'Baño Spa en Piedra',
-        dayUrl: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=2000&q=85',
-        info: '22.4 m² · Revestimiento continuo en piedra natural · Espejo retroiluminado · Ducha lluvia',
-        level: 'PLANTA ALTA', x: 35, y: 38,
-        go: [{ t: 3, label: 'Volver a Dormitorio Master', x: 36, y: 56 }]
-      }
-    ],
-    files: [
-      { name: 'Lámina A-01 · Fachada Principal Casa Víctor', meta: 'Elevación y materialidad · 4K', type: 'image/jpeg', url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85' },
-      { name: 'Lámina I-01 · Interiorismo Doble Altura', meta: 'Memoria de acabados y luminarias', type: 'image/jpeg', url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85' }
-    ]
+ {
+  "id": "farcito",
+  "name": "Farcito Airport",
+  "area": "Café en aeropuerto",
+  "desc": "Módulo de café para aeropuerto con listones de madera, barra terracota y zona de mesas.",
+  "day": {
+   "url": "img/f-frente.jpg"
   },
-  {
-    id: 'mjpabellonaltiplano',
-    name: 'Pabellón Altiplano',
-    historia: 'Historia de ejemplo: el terreno pedía horizontalidad. Cada losa se estira para enmarcar el paisaje y el agua refleja la casa cuando cae la tarde.',
-    area: '490 m² · 2 Niveles',
-    desc: 'Villa horizontal minimalista organizada alrededor de un espejo de agua central, muros de hormigón visto y carpintería corrediza oculta.',
-    day: { url: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85' },
-    views3d: [
-      {
-        name: 'Espejo de Agua y Fachada Sur',
-        tag: 'Ángulo 01',
-        desc: 'Losas horizontales en voladizo reflejadas sobre la piscina desbordante y solárium.',
-        dayUrl: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Salón Contemplativo', t: 0, x: 46, y: 54 }]
-      },
-      {
-        name: 'Volumetría y Galería Cubierta',
-        tag: 'Ángulo 02',
-        desc: 'Transición sin umbrales entre el salón social y las terrazas perimetrales.',
-        dayUrl: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Suite Panorámica', t: 2, x: 58, y: 36 }]
-      },
-      {
-        name: 'Acceso Peatonal en Piedra',
-        tag: 'Ángulo 03',
-        desc: 'Fachada de ingreso resguardada por muros ciegos para privacidad y control térmico.',
-        dayUrl: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Cocina Monolítica', t: 1, x: 50, y: 54 }]
-      },
-      {
-        name: 'Implantación y Jardines',
-        tag: 'Ángulo 04',
-        desc: 'Integración topográfica del pabellón con las plataformas verdes del terreno.',
-        dayUrl: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Baño Monolítico', t: 3, x: 46, y: 46 }]
-      }
-    ],
-    rooms: [
-      {
-        name: 'Salón Contemplativo al Jardín',
-        dayUrl: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=85',
-        info: '64.0 m² · Hormigón abujardado · Piso en roble natural · Apertura esquinera completa al jardín',
-        level: 'PLANTA BAJA', x: 32, y: 55,
-        go: [{ t: 1, label: 'Ir a Cocina Monolítica', x: 68, y: 52 }]
-      },
-      {
-        name: 'Cocina Monolítica en Roble',
-        dayUrl: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=85',
-        info: '38.0 m² · Isla central en piedra natural · Columnas de hornos integradas en madera',
-        level: 'PLANTA BAJA', x: 64, y: 40,
-        go: [{ t: 2, label: 'Subir a Suite Panorámica', x: 74, y: 48 }, { t: 0, label: 'Volver al Salón', x: 26, y: 55 }]
-      },
-      {
-        name: 'Suite Panorámica Altiplano',
-        dayUrl: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=2000&q=85',
-        info: '52.0 m² · Vista abierta al valle · Texturas minerales cálidas · Domótica integral',
-        level: 'PLANTA ALTA', x: 66, y: 46,
-        go: [{ t: 3, label: 'Entrar a Baño en Travertino', x: 70, y: 56 }, { t: 0, label: 'Bajar al Salón', x: 25, y: 60 }]
-      },
-      {
-        name: 'Baño Monolítico en Travertino',
-        dayUrl: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=2000&q=85',
-        info: '21.0 m² · Lavamanos tallado en bloque · Luz cenital rasante sobre muro de piedra',
-        level: 'PLANTA ALTA', x: 35, y: 42,
-        go: [{ t: 2, label: 'Volver a Suite Panorámica', x: 35, y: 55 }]
-      }
-    ],
-    files: [
-      { name: 'Implantación General · Pabellón Altiplano', meta: 'Planta de techos y espejo de agua', type: 'image/jpeg', url: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85' }
-    ]
+  "views3d": [
+   {
+    "name": "Frente de la barra",
+    "dayUrl": "img/f-frente.jpg",
+    "desc": "Cubierta de listones con esquina curva y barra terracota sobre frente de piedra y madera.",
+    "pins": []
+   },
+   {
+    "name": "Perspectiva de atención",
+    "dayUrl": "img/f-barra.jpg",
+    "desc": "La barra quiebra su altura y acompaña el recorrido del viajero.",
+    "pins": []
+   },
+   {
+    "name": "Fachada lateral",
+    "dayUrl": "img/f-lateral.jpg",
+    "desc": "Un mismo plano de listones integra el rótulo, la ventana de servicio y la puerta.",
+    "pins": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "Zona de mesas",
+    "dayUrl": "img/f-salon.jpg",
+    "info": "Banco corrido, mesas y paneles en azul y gris."
+   },
+   {
+    "name": "Cocina",
+    "dayUrl": "img/f-cocina.jpg",
+    "info": "Madera, mesón claro y repisas abiertas, conectada con la barra."
+   },
+   {
+    "name": "Despensa",
+    "dayUrl": "img/f-despensa.jpg",
+    "info": "Almacenamiento en madera con repisas y gavetas."
+   }
+  ],
+  "files": []
+ },
+ {
+  "id": "belimar",
+  "name": "Centro de Reciclaje Belimar",
+  "area": "Planta industrial · Nueva Esparta",
+  "desc": "Planta de reciclaje y fabricación de plásticos en El Piache, Estado Nueva Esparta. Trabajo de grado, 2024.",
+  "historia": "En Nueva Esparta faltan espacios dedicados a reciclar y transformar plástico. La propuesta reúne acopio, reciclado y fabricación en una sola planta, abierta también a visitas guiadas. Un volumen central más alto ordena el conjunto, los paneles en azul filtran el sol, la nave lleva paneles solares y una botella escultórica marca el lugar.",
+  "day": {
+   "url": "img/b-jardin.jpg"
   },
-  {
-    id: 'mjpenthouseaurea',
-    name: 'Penthouse Áurea',
-    historia: 'Historia de ejemplo: un apartamento pensado para volver del trabajo y bajar el ritmo, con madera cálida, luz indirecta y la ciudad como fondo.',
-    area: '265 m² · Piso 28',
-    desc: 'Interiorismo ejecutivo en altura con salón social panorámico, carpintería acústica en nogal americano, terraza Sky Lounge y suite privada.',
-    day: { url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85' },
-    views3d: [
-      {
-        name: 'Grand Lounge & Paneles en Nogal',
-        tag: 'Ángulo 01',
-        desc: 'Salón social principal con mobiliario de autor, paneles acústicos en madera y luz indirecta perimetral.',
-        dayUrl: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Explorar Grand Lounge', t: 0, x: 48, y: 56 }, { label: 'Cocina Arquitectónica', t: 2, x: 70, y: 50 }]
-      },
-      {
-        name: 'Terraza Sky Lounge',
-        tag: 'Ángulo 02',
-        desc: 'Expansión exterior cubierta con barandas de cristal laminado e iluminación rasante en deck.',
-        dayUrl: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Ver Terraza Exterior', t: 1, x: 52, y: 55 }]
-      },
-      {
-        name: 'Comedor & Cocina Arquitectónica',
-        tag: 'Ángulo 03',
-        desc: 'Isla central en cuarcita oscura integrada al comedor ejecutivo para diez personas.',
-        dayUrl: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Entrar a Cocina & Barra', t: 2, x: 50, y: 54 }]
-      },
-      {
-        name: 'Master Suite Ejecutiva',
-        tag: 'Ángulo 04',
-        desc: 'Dormitorio principal en nivel privado con cabezal arquitectónico continuo y vestidor.',
-        dayUrl: 'https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=2000&q=85',
-        pins: [{ label: 'Entrar a Master Suite', t: 3, x: 50, y: 54 }]
-      }
-    ],
-    rooms: [
-      {
-        name: 'Grand Lounge Ejecutivo',
-        dayUrl: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85',
-        info: '58.0 m² · Revestimiento en nogal americano · Piso en piedra gris satinada · Escenas DALI 2700K',
-        level: 'PLANTA BAJA', x: 32, y: 54,
-        go: [{ t: 1, label: 'Salir a Terraza Sky Lounge', x: 70, y: 52 }, { t: 2, label: 'Ir a Cocina Arquitectónica', x: 38, y: 60 }]
-      },
-      {
-        name: 'Terraza Sky Lounge',
-        dayUrl: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=2000&q=85',
-        info: '46.0 m² · Estar exterior cubierto · Madera tecnológica de exterior · Audio ambiental integrado',
-        level: 'PLANTA BAJA', x: 76, y: 56,
-        go: [{ t: 0, label: 'Volver a Grand Lounge', x: 30, y: 54 }]
-      },
-      {
-        name: 'Cocina Arquitectónica & Barra',
-        dayUrl: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=2000&q=85',
-        info: '31.0 m² · Piedra natural oscura · Grifería grafito cepillado · Electrodomésticos panelados',
-        level: 'PLANTA BAJA', x: 56, y: 35,
-        go: [{ t: 3, label: 'Subir a Master Suite', x: 72, y: 46 }, { t: 0, label: 'Volver al Lounge', x: 26, y: 56 }]
-      },
-      {
-        name: 'Master Suite Ejecutiva & Spa',
-        dayUrl: 'https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=2000&q=85',
-        info: '48.0 m² · Textiles orgánicos · Carpintería acústica · Baño spa integrado en mármol oscuro',
-        level: 'PLANTA ALTA', x: 60, y: 45,
-        go: [{ t: 0, label: 'Bajar a Grand Lounge', x: 28, y: 58 }]
-      }
-    ],
-    files: [
-      { name: 'Dossier Interiorismo · Penthouse Áurea', meta: 'Carpintería en nogal y luminarias', type: 'image/jpeg', url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85' }
-    ]
-  }
+  "views3d": [
+   {
+    "name": "Plaza y jardines",
+    "dayUrl": "img/b-jardin.jpg",
+    "desc": "La botella escultórica se convierte en un hito junto a la plaza de acceso.",
+    "pins": []
+   },
+   {
+    "name": "Acceso principal",
+    "dayUrl": "img/b-acceso.jpg",
+    "desc": "Techo en voladizo sostenido por columnas con forma de botella.",
+    "pins": []
+   },
+   {
+    "name": "Vista aérea",
+    "dayUrl": "img/b-aerea.jpg",
+    "desc": "Estacionamiento arbolado y nave industrial con volumen central.",
+    "pins": []
+   },
+   {
+    "name": "Estacionamiento",
+    "dayUrl": "img/b-estacionamiento.jpg",
+    "desc": "Fachada con paneles para control solar.",
+    "pins": []
+   }
+  ],
+  "rooms": [],
+  "plans": [
+   {
+    "name": "Implantación",
+    "url": "img/b-plano1.jpg"
+   },
+   {
+    "name": "Planta baja",
+    "url": "img/b-plano2.jpg"
+   },
+   {
+    "name": "Planta alta",
+    "url": "img/b-plano3.jpg"
+   },
+   {
+    "name": "Fachada norte",
+    "url": "img/b-plano4.jpg"
+   },
+   {
+    "name": "Fachada oeste",
+    "url": "img/b-plano5.jpg"
+   },
+   {
+    "name": "Fachada este",
+    "url": "img/b-plano6.jpg"
+   },
+   {
+    "name": "Cortes A-A’",
+    "url": "img/b-plano7.jpg"
+   },
+   {
+    "name": "Corte B-B’",
+    "url": "img/b-plano8.jpg"
+   }
+  ],
+  "files": []
+ }
 ];
 
 const ST = [
@@ -1656,7 +1547,7 @@ let items = [], hour = 0, ri = 0, vi3d = 0, heroIdx = 0;
 let primero = '';
 try { primero = localStorage.getItem('primero') || ''; } catch (e) {}
 const all = () => {
-  const l = items.length ? items : DEMOS, f = l.find(p => p.id === primero);
+  const l = [...items, ...DEMOS.filter(d => !items.some(x => x.id === d.id))], f = l.find(p => p.id === primero);
   return f ? [f, ...l.filter(p => p !== f)] : l;
 };
 
@@ -1810,7 +1701,7 @@ function home() {
         el('a', { className: 'card', href: `#p-${p.id}-exterior` },
           el('div', { className: 'card-media' },
             coverUrl ? el('img', { src: coverUrl, alt: p.name }) : el('div', { style: 'height:100%;display:grid;place-items:center' }, brandMarkSVG(56, true)),
-            el('span', { className: 'card-badge', textContent: `${vCount} vistas, ${rCount} ambientes` })
+            el('span', { className: 'card-badge', textContent: rCount ? `${vCount} vistas, ${rCount} ambientes` : `${vCount} vistas y planos` })
           ),
           el('div', { className: 'card-body' },
             el('b', { textContent: p.name }),
@@ -1835,7 +1726,7 @@ function home() {
       el('div', { className: 'tools' },
         el('div', {},
           el('h2', { textContent: 'Proyectos' }),
-          el('p', { style: 'color:var(--mut);font-size:14px', textContent: 'Recorre cada proyecto de día, al atardecer y de noche.' })
+          el('p', { style: 'color:var(--mut);font-size:14px', textContent: 'Recorre cada proyecto vista por vista.' })
         ),
         q
       ),
@@ -1976,7 +1867,7 @@ function modelo(p) {
   },
     el('img', { src: v.dayUrl, alt: v.name }),
     el('div', {},
-      el('small', { textContent: `${v.tag || `Ángulo 0${idx + 1}`} · Día/Noche` }),
+      el('small', { textContent: `${v.tag || `Ángulo 0${idx + 1}`}` }),
       el('b', { textContent: v.name })
     )
   ));
@@ -2127,7 +2018,7 @@ function planos(p) {
     el('div', { className: 'plan-header' },
       el('div', {},
         el('h2', { style: 'margin-bottom:3px', textContent: 'PLANTAS ARQUITECTÓNICAS INTERACTIVAS' }),
-        el('p', { style: 'color:var(--mut);font-size:14px', textContent: 'Selecciona el nivel y toca un ambiente para recorrerlo de día o de noche.' })
+        el('p', { style: 'color:var(--mut);font-size:14px', textContent: 'Selecciona el nivel y toca un ambiente para recorrerlo.' })
       ),
       el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, ...lvlBtns)
     ),
@@ -2196,7 +2087,7 @@ function recorrido(p) {
       pillEl,
       el('div', { className: 'stage-tools' },
         viewer.compareBtn,
-        el('button', { className: 'glass-btn', type: 'button', textContent: 'Ver en Planos', onclick: () => { location.hash = `p-${p.id}-planos`; } }),
+        (p.plans?.length || p.plan) && el('button', { className: 'glass-btn', type: 'button', textContent: 'Ver en Planos', onclick: () => { location.hash = `p-${p.id}-planos`; } }),
         el('button', { className: 'glass-btn', type: 'button', textContent: 'Pantalla completa ⤢', onclick: () => openFullscreenViewer(rooms[ri], `${p.name} · ${rooms[ri].name}`, viewer.getHour()) })
       )
     ),
@@ -2217,7 +2108,7 @@ function recorrido(p) {
   },
     el('img', { src: rm.dayUrl, alt: rm.name }),
     el('div', {},
-      el('small', { textContent: `${rm.level || 'INTERIOR'} · Día/Noche` }),
+      el('small', { textContent: `${rm.level || 'INTERIOR'}` }),
       el('span', { textContent: rm.name })
     )
   ));
@@ -2363,7 +2254,7 @@ function buildPanelUI() {
   const modeNote = el('p', {
     id: 'mode',
     textContent: sb
-      ? 'Conectado a Supabase: todo proyecto y par Día/Noche que publiques quedará disponible en línea para tus clientes.'
+      ? 'Conectado a Supabase: todo proyecto que publiques quedará disponible en línea para tus clientes.'
       : 'Modo de prueba local: todo lo que subas funciona de inmediato en el navegador (conecta Supabase en index.html para guardarlo permanente en la nube).'
   });
 
@@ -2372,7 +2263,7 @@ function buildPanelUI() {
   function renderManageProjects() {
     manageList.textContent = '';
     if (!items.length) {
-      manageList.append(el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Actualmente se muestran los 3 proyectos demostrativos. Al publicar tu primer proyecto, tu portafolio mostrará únicamente tus obras reales.' }));
+      manageList.append(el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Farcito Airport y Belimar vienen incluidos en la web. Aquí aparecerán los que publiques.' }));
       return;
     }
     for (const proj of items) {
@@ -2460,7 +2351,7 @@ function buildPanelUI() {
   const inArea = el('input', { placeholder: 'Ej. 380 m² · 2 Niveles' });
   const inDesc = el('textarea', { rows: 2, placeholder: 'Concepto arquitectónico, materialidad e iluminación…' });
 
-  const coverDaySlot = createImageSlot('Render Portada · DÍA', 'Obligatorio o recomendado', (file, url) => {
+  const coverDaySlot = createImageSlot('Imagen de portada', 'Obligatorio o recomendado', (file, url) => {
     coverState.dayFile = file; coverState.dayUrl = url; refreshCoverPreview();
   });
   const coverNightSlot = createImageSlot('Render Portada · NOCHE', 'Mismo encuadre (si lo omites, se simula)', (file, url) => {
@@ -2513,8 +2404,7 @@ function buildPanelUI() {
   function renderViewsBuilder() {
     viewsListEl.textContent = '';
     viewsState.forEach((item, idx) => {
-      const daySlot = createImageSlot('☀ Imagen de DÍA', 'Encuadre base del ángulo', (f, u) => { item.dayFile = f; item.dayUrl = u; }, item.dayUrl);
-      const nightSlot = createImageSlot('☾ Imagen de NOCHE', 'Mismo encuadre (opcional)', (f, u) => { item.nightFile = f; item.nightUrl = u; }, item.nightUrl);
+      const daySlot = createImageSlot('Imagen', 'Render o foto de la vista', (f, u) => { item.dayFile = f; item.dayUrl = u; }, item.dayUrl);
 
       viewsListEl.append(el('div', { className: 'pair-card' },
         el('div', { className: 'pair-top' },
@@ -2530,8 +2420,7 @@ function buildPanelUI() {
             el('input', { value: item.title, placeholder: 'Título (ej. Fachada Sur y Piscina)', oninput: e => { item.title = e.target.value; } }),
             el('textarea', { rows: 2, value: item.desc, placeholder: 'Descripción breve de este ángulo…', oninput: e => { item.desc = e.target.value; } })
           ),
-          daySlot,
-          nightSlot
+          daySlot
         )
       ));
     });
@@ -2542,7 +2431,7 @@ function buildPanelUI() {
   batchViewsInput.onchange = () => {
     const map = new Map();
     for (const f of batchViewsInput.files) {
-      const { baseTitle, key, slot } = parsePairFilename(f.name);
+      const baseTitle = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), key = f.name, slot = 'day';
       if (!map.has(key)) map.set(key, { title: baseTitle, desc: '', dayFile: null, dayUrl: '', nightFile: null, nightUrl: '' });
       const entry = map.get(key);
       const u = URL.createObjectURL(f);
@@ -2564,8 +2453,7 @@ function buildPanelUI() {
   function renderRoomsBuilder() {
     roomsListEl.textContent = '';
     roomsState.forEach((rm, idx) => {
-      const daySlot = createImageSlot('☀ Ambiente de DÍA', 'Luz natural diurna', (f, u) => { rm.dayFile = f; rm.dayUrl = u; }, rm.dayUrl);
-      const nightSlot = createImageSlot('☾ Ambiente de NOCHE', 'Mismo encuadre con luces encendidas', (f, u) => { rm.nightFile = f; rm.nightUrl = u; }, rm.nightUrl);
+      const daySlot = createImageSlot('Imagen', 'Render o foto del ambiente', (f, u) => { rm.dayFile = f; rm.dayUrl = u; }, rm.dayUrl);
       const lvlSelect = el('select', { onchange: e => { rm.level = e.target.value; } },
         ...['PLANTA BAJA', 'PLANTA ALTA', 'TERRAZA / EXTERIOR', 'SUBSUELO'].map(l => el('option', { value: l, textContent: l, selected: rm.level === l }))
       );
@@ -2584,8 +2472,7 @@ function buildPanelUI() {
             lvlSelect,
             el('input', { value: rm.info, placeholder: 'm² y materiales (ej. 45 m² · Nogal y travertino)', oninput: e => { rm.info = e.target.value; } })
           ),
-          daySlot,
-          nightSlot
+          daySlot
         )
       ));
     });
@@ -2595,7 +2482,7 @@ function buildPanelUI() {
   batchRoomsInput.onchange = () => {
     const map = new Map();
     for (const f of batchRoomsInput.files) {
-      const { baseTitle, key, slot } = parsePairFilename(f.name);
+      const baseTitle = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '), key = f.name, slot = 'day';
       if (!map.has(key)) map.set(key, { title: baseTitle, level: 'PLANTA BAJA', info: '', dayFile: null, dayUrl: '', nightFile: null, nightUrl: '' });
       const entry = map.get(key);
       const u = URL.createObjectURL(f);
@@ -2684,10 +2571,10 @@ function buildPanelUI() {
       const name = inName.value.trim();
       if (!name) { pubStatus.textContent = 'Escribe el nombre del proyecto antes de publicar.'; return; }
       e.target.disabled = true;
-      pubStatus.textContent = 'Subiendo y sincronizando versiones Día / Noche…';
+      pubStatus.textContent = 'Subiendo imágenes…';
 
       try {
-        const dayCover = await uploadAsset(coverState.dayFile, coverState.dayUrl, name + ' Día');
+        const dayCover = await uploadAsset(coverState.dayFile, coverState.dayUrl, name);
         const nightCover = await uploadAsset(coverState.nightFile, coverState.nightUrl, name + ' Noche');
 
         const finalViews = [];
@@ -2783,22 +2670,21 @@ function buildPanelUI() {
     ),
 
     el('section', {},
-      el('h2', { textContent: '1. DATOS Y PORTADA DEL PROYECTO (DÍA + NOCHE)' }),
+      el('h2', { textContent: '1. DATOS Y PORTADA DEL PROYECTO' }),
       el('div', { className: 'campos' },
         el('label', {}, el('span', { className: 'field-label', textContent: 'Nombre del proyecto *' }), inName),
         el('label', { className: 'ancho' }, el('span', { className: 'field-label', textContent: 'La historia del proyecto' }), inClient),
         el('label', {}, el('span', { className: 'field-label', textContent: 'Superficie / Niveles' }), inArea),
         el('label', { className: 'ancho' }, el('span', { className: 'field-label', textContent: 'Descripción arquitectónica' }), inDesc)
       ),
-      el('div', { className: 'campos' }, coverDaySlot, coverNightSlot),
-      coverLivePreviewHolder
+      el('div', { className: 'campos' }, coverDaySlot)
     ),
 
     el('section', {},
       el('div', { className: 'sec-head' },
         el('div', {},
-          el('h2', { style: 'margin-bottom:3px', textContent: '2. VISTAS 3D Y FACHADAS (VERSIÓN DÍA + NOCHE POR CADA ÁNGULO)' }),
-          el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Cada ángulo tiene su casilla de Día y de Noche del mismo encuadre. Si omites la de Noche, el visor genera la atmósfera nocturna sobre el mismo render.' })
+          el('h2', { style: 'margin-bottom:3px', textContent: '2. VISTAS 3D Y FACHADAS' }),
+          el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Agrega una imagen por cada vista.' })
         ),
         el('button', {
           type: 'button',
@@ -2807,8 +2693,8 @@ function buildPanelUI() {
         })
       ),
       el('div', { className: 'batch-zone' },
-        el('b', { textContent: 'Subida rápida inteligente por pares (arrastra varios renders juntos)' }),
-        el('small', { textContent: 'Ejemplo: "01 Fachada - Dia.jpg" y "01 Fachada - Noche.jpg" se emparejan solos automáticamente con su título limpio.' }),
+        el('b', { textContent: 'Subida rápida (arrastra varias imágenes juntas)' }),
+        el('small', { textContent: 'El nombre del archivo se usa como título.' }),
         batchViewsInput
       ),
       viewsListEl
@@ -2817,8 +2703,8 @@ function buildPanelUI() {
     el('section', {},
       el('div', { className: 'sec-head' },
         el('div', {},
-          el('h2', { style: 'margin-bottom:3px', textContent: '3. AMBIENTES INTERIORES (RECORRIDO DÍA + NOCHE)' }),
-          el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Agrega cada espacio interior con su versión de luz natural diurna y su versión de iluminación nocturna encendida.' })
+          el('h2', { style: 'margin-bottom:3px', textContent: '3. AMBIENTES INTERIORES' }),
+          el('p', { style: 'color:var(--mut);font-size:13.5px', textContent: 'Agrega una imagen por cada espacio interior.' })
         ),
         el('button', {
           type: 'button',
@@ -2827,8 +2713,8 @@ function buildPanelUI() {
         })
       ),
       el('div', { className: 'batch-zone' },
-        el('b', { textContent: 'Subida rápida de ambientes por pares (Día / Noche)' }),
-        el('small', { textContent: 'Ejemplo: "Sala Principal - Dia.jpg" + "Sala Principal - Noche.jpg".' }),
+        el('b', { textContent: 'Subida rápida de ambientes' }),
+        el('small', { textContent: 'El nombre del archivo se usa como título.' }),
         batchRoomsInput
       ),
       roomsListEl
@@ -2911,15 +2797,17 @@ function render() {
     const p = all().find(x => x.id === projId);
     if (!p) { m.append(home()); return; }
 
-    const k = Math.max(0, ST.findIndex(s => s[0] === stepKey));
-    m.append([exterior, modelo, planos, recorrido, carpeta][k](p));
+    const has = { planos: p.plans?.length || p.plan, recorrido: p.rooms?.length, carpeta: p.files?.length };
+    const steps = ST.filter(s => !(s[0] in has) || has[s[0]]);
+    const k = Math.max(0, steps.findIndex(s => s[0] === stepKey));
+    m.append({ exterior, modelo, planos, recorrido, carpeta }[steps[k][0]](p));
 
-    ST.forEach((s, i) => {
+    steps.forEach((s, i) => {
       const a = el('a', { href: `#p-${p.id}-${s[0]}`, textContent: s[1] });
       if (i === k) a.ariaCurrent = 'step';
       f.append(a);
     });
-    const n = ST[k + 1];
+    const n = steps[k + 1];
     f.append(el('a', {
       className: 'next',
       href: n ? `#p-${p.id}-${n[0]}` : '#contacto',
@@ -2992,7 +2880,7 @@ markNav();
 render();
 
 // --- WhatsApp siempre a mano, título por vista y aviso de proyectos de muestra ---
-DEMOS.forEach(d => d.name += ' (muestra)');
+
 const flota = el('a', { className: 'flota', textContent: 'WhatsApp', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + CONTACTO.whatsapp + '?text=' + encodeURIComponent('Hola Marcos, quiero conversar sobre un proyecto.') });
 document.body.append(flota);
 const ajustar = () => {
