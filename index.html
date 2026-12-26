@@ -2458,7 +2458,8 @@ function contacto() {
     el('div', { className: 'retrato' },
       foto,
       el('h2', { textContent: 'Marcos Jiménez' }),
-      el('p', { textContent: 'Arquitecto' })
+      el('p', { textContent: 'Arquitecto' }),
+      botonDescargarHojaDeVida('main-btn', 'margin-top:22px')
     ),
     el('div', { className: 'habla' },
       el('h1', { textContent: 'Hablemos de tu próximo proyecto' }),
@@ -3159,7 +3160,10 @@ function estudio() {
       el('div', {},
         el('h1', { textContent: 'Ve tu obra antes de construirla' }),
         el('p', { textContent: 'Arquitectura desde La Asunción, Nueva Esparta. Dibujo tu proyecto y te lo muestro en 3D para que decidas con claridad.' }),
-        el('a', { className: 'btn main-btn', href: '#contacto', textContent: 'Conversar sobre mi proyecto' })),
+        el('div', { style: 'display:flex;flex-wrap:wrap;gap:12px;align-items:center' },
+          el('a', { className: 'btn main-btn', href: '#contacto', textContent: 'Conversar sobre mi proyecto' }),
+          botonDescargarHojaDeVida('ghost-btn')
+        )),
       identidad()),
     el('section', {}, el('h2', { textContent: 'Qué hago por ti' }),
       el('div', { className: 'servicios' },
@@ -3388,6 +3392,7 @@ Object.assign(EN, { 'Lo que aporto a tu proyecto': 'What I bring to your project
   'Más certificaciones': 'More certifications' });
 Object.assign(EN, { 'Aprueba materiales y luz antes de gastar en obra.': 'Approve materials and light before spending on site.', 'Los choques se corrigen en el modelo, no en la obra.': 'Clashes get fixed in the model, not on site.', 'Planos claros que evitan dudas al construir.': 'Clear drawings that avoid doubts during construction.', 'Muebles y espacios ajustados a tus medidas.': 'Furniture and spaces fitted to your measurements.', 'Conoce el terreno antes de decidir.': 'Know the land before deciding.' });
 Object.assign(EN, { 'Entregamos lo que pediste': 'We deliver what you asked for', 'Planos, visualizaciones u obra ejecutada, según tu encargo.': 'Drawings, visualisations or built work, depending on your commission.' });
+Object.assign(EN, { 'Descargar hoja de vida': 'Download Resume (PDF)', 'Generando hoja de vida...': 'Generating Resume...' });
 let idioma = 'es';
 try { idioma = localStorage.getItem('idioma') || 'es'; } catch (e) {}
 $('idioma').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19-6-6-6-13 0-19"/></svg><span class="${idioma === 'en' ? '' : 'on'}">ES</span><span class="${idioma === 'en' ? 'on' : ''}">EN</span>`;
@@ -3517,6 +3522,554 @@ document.addEventListener('load', e => {
   if (e.target.matches?.('.frame-layer img'))
     e.target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
 }, true);
+// ============================================================================
+// GENERADOR DE HOJA DE VIDA EN PDF (ESTÁNDAR CORPORATIVO ATS + MARCA MJ)
+// ============================================================================
+const FOTO_RESPALDO_HV = 'data:image/jpeg;base64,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';
+
+function botonDescargarHojaDeVida(clase = 'main-btn', estilo = '') {
+  return el('button', {
+    className: clase,
+    type: 'button',
+    style: estilo,
+    textContent: 'Descargar hoja de vida',
+    onclick: async e => {
+      const b = e.currentTarget, txt = b.textContent;
+      const esEn = typeof idioma !== 'undefined' && idioma === 'en';
+      b.disabled = true;
+      b.textContent = esEn ? 'Generating Resume...' : 'Generando hoja de vida...';
+      try {
+        await descargarHojaDeVida({ conFoto: true });
+      } catch (err) {
+        alert((esEn ? 'Could not generate PDF: ' : 'No se pudo generar la hoja de vida: ') + (err?.message || err));
+      } finally {
+        b.disabled = false;
+        b.textContent = txt;
+      }
+    }
+  });
+}
+
+const HOJA_DE_VIDA = {
+  ubicacionEs: 'La Asunción, Estado Nueva Esparta, Venezuela',
+  ubicacionEn: 'La Asunción, Nueva Esparta, Venezuela',
+  experiencia: [
+    {
+      cargoEs: 'Arquitecto | Proyectos de Urbanismo, Vialidad y Obra',
+      cargoEn: 'Architect | Urban Development, Roadway Projects & Site Execution',
+      empresaEs: 'Construcciones Diraspi',
+      empresaEn: 'Construcciones Diraspi',
+      lugar: 'Nueva Esparta, Venezuela',
+      fechaEs: '10/2024 - Actualidad',
+      fechaEn: '10/2024 - Present'
+    },
+    {
+      cargoEs: 'Arquitecto Independiente | Diseño, Coordinación BIM y Visualización 3D',
+      cargoEn: 'Independent Architect | Architectural Design, BIM & 3D Visualization',
+      empresaEs: 'Marcos Jiménez - Proyectos y Obra',
+      empresaEn: 'Marcos Jiménez - Design & Construction',
+      lugar: 'La Asunción, Nueva Esparta',
+      fechaEs: '2024 - Actualidad',
+      fechaEn: '2024 - Present'
+    },
+    {
+      cargoEs: 'Pasante de Arquitectura e Inspección de Obra',
+      cargoEn: 'Architecture & Site Inspection Intern',
+      empresaEs: 'Intelligens Consultoría en Proyectos',
+      empresaEn: 'Intelligens Consultoría en Proyectos',
+      lugar: 'Porlamar, Nueva Esparta',
+      fechaEs: '08/2022 - 02/2023',
+      fechaEn: '08/2022 - 02/2023'
+    }
+  ]
+};
+
+let jspdfCarga = null;
+function cargarJsPDF() {
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  if (!jspdfCarga) {
+    jspdfCarga = new Promise((ok, no) => {
+      const s = el('script', {
+        src: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js',
+        onload: () => window.jspdf ? ok(window.jspdf) : no(new Error('jsPDF no disponible')),
+        onerror: () => { jspdfCarga = null; no(new Error('Revisa tu conexión a internet para descargar la hoja de vida')); }
+      });
+      document.head.append(s);
+    });
+  }
+  return jspdfCarga;
+}
+
+function limpiarTextoPDF(txt) {
+  return String(txt || '')
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u2022/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/[^\x09\x0A\x0D\x20-\xFF]/g, '');
+}
+
+function formatearTelefonoATS(tel) {
+  const limpio = String(tel || '').trim();
+  if (!limpio) return '';
+  if (limpio.startsWith('+')) return limpio;
+  const sinCero = limpio.replace(/^0/, '');
+  return '+58 ' + sinCero;
+}
+
+function trazarArcoMJ(ctx, x, y, w, h, rInf = 6) {
+  const r = w / 2;
+  ctx.beginPath();
+  ctx.arc(x + r, y + r, r, Math.PI, 0, false);
+  ctx.lineTo(x + w, y + h - rInf);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rInf, y + h);
+  ctx.lineTo(x + rInf, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rInf);
+  ctx.closePath();
+}
+
+async function cargarImagenCanvas(url) {
+  if (!url) return null;
+  try {
+    const im = new Image();
+    if (/^https?:/i.test(url)) im.crossOrigin = 'anonymous';
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; });
+    // Verificar que no bloquee lectura de canvas (ej. cuando se abre por file://)
+    const test = el('canvas', { width: 2, height: 2 });
+    test.getContext('2d').drawImage(im, 0, 0, 1, 1);
+    test.toDataURL('image/jpeg');
+    return im;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Renderiza el retrato en arco con filete ocre (#C8973F) sobre fondo blanco limpio para impresión
+async function generarRetratoArcoPDF(url) {
+  const im = (await cargarImagenCanvas(url)) || (await cargarImagenCanvas(FOTO_RESPALDO_HV));
+  if (!im) return null;
+  try {
+    const W = 360, H = 450, pad = 18;
+    const c = el('canvas', { width: W, height: H });
+    const x = c.getContext('2d');
+
+    // Fondo blanco puro para integrarse sin recuadros oscuros al imprimir
+    x.fillStyle = '#FFFFFF';
+    x.fillRect(0, 0, W, H);
+
+    // Filete exterior en arco Ocre Obra (#C8973F)
+    x.strokeStyle = '#C8973F';
+    x.lineWidth = 4;
+    trazarArcoMJ(x, 5, 5, W - 10, H - 10, 8);
+    x.stroke();
+
+    // Recorte interior en arco 4:5
+    const iw = W - pad * 2, ih = H - pad * 2;
+    x.save();
+    trazarArcoMJ(x, pad, pad, iw, ih, 5);
+    x.clip();
+    const esc = Math.max(iw / im.naturalWidth, ih / im.naturalHeight);
+    const dw = im.naturalWidth * esc, dh = im.naturalHeight * esc;
+    x.drawImage(im, pad + (iw - dw) / 2, pad + (ih - dh) * 0.35, dw, dh);
+    x.restore();
+
+    return c.toDataURL('image/jpeg', 0.94);
+  } catch (e) {
+    return null;
+  }
+}
+
+// Monograma oficial MJ sobre fondo claro (#0F1823 + tramo de obra #C8973F, igual a logo-mj-arcos.svg)
+function generarMonogramaPDF() {
+  const c = el('canvas', { width: 248, height: 240 });
+  const x = c.getContext('2d');
+  x.fillStyle = '#FFFFFF';
+  x.fillRect(0, 0, 248, 240);
+  x.translate(124, 108);
+  x.scale(2, 2);
+  x.lineWidth = 15;
+  x.lineCap = 'butt';
+
+  x.strokeStyle = '#0F1823';
+  x.stroke(new Path2D('M-45 47.5 V-10 A22.5 22.5 0 0 1 0 -10 V8 M0 -10 A22.5 22.5 0 0 1 45 -10'));
+  x.strokeStyle = '#C8973F';
+  x.stroke(new Path2D('M45 -10 V25 A22.5 22.5 0 0 1 0 25'));
+  return c.toDataURL('image/png');
+}
+
+async function descargarHojaDeVida({ conFoto = true } = {}) {
+  const { jsPDF } = await cargarJsPDF();
+  const en = typeof idioma !== 'undefined' && idioma === 'en';
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+
+  // Geometría editorial A4 con márgenes amplios de impresión (19 mm)
+  const PW = 210, PH = 297, ML = 19, MR = 19;
+  const W = PW - ML - MR; // 172 mm de caja útil
+
+  // Paleta oficial Manual de Marca 2026 (sin texto ocre sobre fondo claro)
+  const NOCHE = [15, 24, 35];     // #0F1823
+  const ACERO = [47, 93, 134];    // #2F5D86
+  const OCRE  = [200, 151, 63];   // #C8973F
+  const GRIS  = [70, 87, 104];    // #465768
+  const LINEA = [212, 220, 228];  // Divisor sutil de impresión
+
+  const fotoData = conFoto ? await generarRetratoArcoPDF(CONTACTO.foto) : null;
+  const logoData = generarMonogramaPDF();
+
+  // 1. CORONA ARQUITECTÓNICA Y CABECERA EDITORIAL (Limpia para impresión y con límite anti-solapamiento)
+  doc.setFillColor(...NOCHE);
+  doc.rect(ML, 13.5, W - 26, 1.3, 'F');
+  doc.setFillColor(...OCRE);
+  doc.rect(PW - MR - 26, 13.5, 26, 1.3, 'F');
+
+  const fotoW = 24.5, fotoH = 30.6;
+  const fotoX = PW - MR - fotoW; // 166.5 mm
+  const fotoY = 17.5;
+  if (fotoData) {
+    doc.addImage(fotoData, 'JPEG', fotoX, fotoY, fotoW, fotoH);
+  }
+
+  doc.addImage(logoData, 'PNG', ML, 18.0, 11.6, 11.2);
+
+  // Zona segura horizontal: ningún texto pasa de (fotoX - 7.5 mm)
+  const txX = ML + 14.5;
+  const limiteDerechoCabecera = fotoData ? (fotoX - 7.5) : (PW - MR);
+  const maxAnchoTitulo = limiteDerechoCabecera - txX;
+  const maxAnchoContacto = limiteDerechoCabecera - ML;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(19.5);
+  doc.setTextColor(...NOCHE);
+  doc.text(limpiarTextoPDF('MARCOS JIMÉNEZ'), txX, 24.0, { maxWidth: maxAnchoTitulo });
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.8);
+  doc.setTextColor(...ACERO);
+  doc.text(
+    limpiarTextoPDF(
+      en ? 'ARCHITECT  |  BIM COORDINATION, 3D MODELING & CONSTRUCTION'
+         : 'ARQUITECTO  |  COORDINACIÓN BIM, MODELADO 3D Y OBRA'
+    ),
+    txX, 29.5,
+    { maxWidth: maxAnchoTitulo }
+  );
+
+  doc.setDrawColor(...LINEA);
+  doc.setLineWidth(0.25);
+  doc.line(ML, 33.8, limiteDerechoCabecera, 33.8);
+
+  // Contacto en 2 líneas cortas, legibles y contenidas dentro de maxAnchoContacto
+  const telIntl = formatearTelefonoATS(CONTACTO.telefono);
+  const ubic = 'La Asunción, Nueva Esparta, Venezuela';
+  const webUrl = /^https?:/i.test(location.protocol) ? (location.origin + location.pathname).replace(/\/index[^/]*\.html$/i, '/') : '';
+
+  const lineaContacto1 = limpiarTextoPDF(`${ubic}   |   Tel: ${telIntl}`);
+  const lineaContacto2 = limpiarTextoPDF(
+    webUrl ? `${CONTACTO.correo}   |   ${en ? 'Portfolio' : 'Portafolio'}: ${webUrl}`
+           : `Email: ${CONTACTO.correo}`
+  );
+
+  let yCab = 38.6;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(...GRIS);
+  for (const ln of doc.splitTextToSize(lineaContacto1, maxAnchoContacto)) {
+    doc.text(ln, ML, yCab);
+    yCab += 4.2;
+  }
+  doc.setTextColor(...NOCHE);
+  for (const ln of doc.splitTextToSize(lineaContacto2, maxAnchoContacto)) {
+    doc.text(ln, ML, yCab);
+    yCab += 4.2;
+  }
+
+  let y = Math.max(49.0, yCab + 1.8);
+  const margenInferior = 15;
+
+  const asegurarEspacio = alto => {
+    if (y + alto <= PH - margenInferior) return;
+    doc.addPage();
+    doc.setFillColor(...NOCHE);
+    doc.rect(ML, 12, W - 26, 1.1, 'F');
+    doc.setFillColor(...OCRE);
+    doc.rect(PW - MR - 26, 12, 26, 1.1, 'F');
+    y = 20;
+  };
+
+  const seccion = (titulo, primera = false) => {
+    asegurarEspacio(13);
+    y += primera ? 2.2 : 4.2;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.1);
+    doc.setTextColor(...ACERO);
+    doc.text(limpiarTextoPDF(titulo.toUpperCase()), ML, y);
+    y += 1.9;
+    doc.setDrawColor(...OCRE);
+    doc.setLineWidth(0.65);
+    doc.line(ML, y, ML + 15, y);
+    doc.setDrawColor(...LINEA);
+    doc.setLineWidth(0.25);
+    doc.line(ML + 15, y, PW - MR, y);
+    y += 4.4;
+  };
+
+  const parrafo = (texto, tam = 8.6, color = GRIS, lh = 4.0) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(tam);
+    doc.setTextColor(...color);
+    const lineas = doc.splitTextToSize(limpiarTextoPDF(texto), W);
+    asegurarEspacio(lineas.length * lh + 1);
+    for (const ln of lineas) {
+      doc.text(ln, ML, y);
+      y += lh;
+    }
+    y += 0.5;
+  };
+
+  const vineta = (texto, tam = 8.55, lh = 3.9) => {
+    const sangria = 4.2;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(tam);
+    doc.setTextColor(...GRIS);
+    const lineas = doc.splitTextToSize(limpiarTextoPDF(texto), W - sangria);
+    asegurarEspacio(lineas.length * lh + 1);
+    doc.setFillColor(...OCRE);
+    doc.circle(ML + 1.2, y - 0.9, 0.58, 'F');
+    for (const ln of lineas) {
+      doc.text(ln, ML + sangria, y);
+      y += lh;
+    }
+    y += 0.55;
+  };
+
+  // 2. PERFIL PROFESIONAL
+  seccion(en ? 'Professional Summary' : 'Perfil Profesional', true);
+  parrafo(
+    en ? 'Architect (B.Arch., I.U.P. "Santiago Mariño") specialized in architectural design, BIM coordination, 3D modeling, quantity takeoffs, and site execution. Experienced developing construction-ready documentation (AutoCAD, Revit, Civil 3D, Navisworks) and pre-construction visualization (SketchUp, 3ds Max, Twinmotion) to optimize construction decisions and prevent on-site clashes.'
+       : 'Arquitecto egresado del I.U.P. "Santiago Mariño" especializado en diseño arquitectónico, coordinación BIM, modelado 3D, cómputos métricos y ejecución de obra. Experiencia desarrollando documentación técnica lista para construcción (AutoCAD, Revit, Civil 3D, Navisworks) y visualización previa a la obra (SketchUp, 3ds Max, Twinmotion) para optimizar decisiones constructivas y evitar interferencias.'
+  );
+
+  // 3. EXPERIENCIA PROFESIONAL (Orden cronológico inverso con Construcciones Diraspi en primer lugar)
+  seccion(en ? 'Professional Experience' : 'Experiencia Profesional');
+  const proysDestacados = all().slice(0, 2).map(p => p.name).join('; ');
+
+  const experiencias = [
+    {
+      cargo: en ? 'Architect | Urban Development, Roadway Projects & Site Execution' : 'Arquitecto | Proyectos de Urbanismo, Vialidad y Obra',
+      fecha: en ? 'October 2024 - Present' : 'Octubre 2024 - Actualidad',
+      sub: en ? 'Construcciones Diraspi   |   Nueva Esparta, Venezuela' : 'Construcciones Diraspi   |   Nueva Esparta, Venezuela',
+      puntos: en ? [
+        'Development of urban layout drawings, roadway alignments, grading/profiles, and CAD/BIM technical documentation (AutoCAD, Civil 3D, InfraWorks) for urban development and road infrastructure projects.',
+        'On-site technical supervision, earthwork and pavement quantity takeoffs (BOQ), and utility/infrastructure plan coordination to support field execution and schedule compliance.'
+      ] : [
+        'Desarrollo de planimetría de urbanismo, trazado geométrico vial, perfiles, secciones y documentación técnica CAD/BIM (AutoCAD, Civil 3D, InfraWorks) para proyectos de urbanismo e infraestructura vial.',
+        'Seguimiento técnico en campo, cómputos métricos de vialidad y movimiento de tierras, y coordinación de planos de servicios e infraestructura para la ejecución de obra.'
+      ]
+    },
+    {
+      cargo: en ? 'Independent Architect | Architectural Design, BIM & 3D Visualization' : 'Arquitecto Independiente | Diseño, Coordinación BIM y Visualización 3D',
+      fecha: en ? '2024 - Present' : '2024 - Actualidad',
+      sub: en ? 'Marcos Jiménez - Design & Construction   |   La Asunción, Nueva Esparta' : 'Marcos Jiménez - Proyectos y Obra   |   La Asunción, Nueva Esparta',
+      puntos: en ? [
+        'End-to-end architectural design, paper-to-CAD/BIM digitization, and 3D BIM clash detection (Revit, Navisworks, Tekla BIMsight) for residential and commercial projects.',
+        `Custom 3D modeling of facades, interiors, and millwork in SketchUp, 3ds Max, and Twinmotion.${proysDestacados ? ' Selected projects: ' + proysDestacados + '.' : ''}`
+      ] : [
+        'Diseño arquitectónico integral, digitalización de planos a CAD/BIM y detección de interferencias 3D (Revit, Navisworks, Tekla BIMsight) para encargos residenciales y comerciales.',
+        `Modelado 3D de fachadas, interiores y mobiliario a medida en SketchUp, 3ds Max y Twinmotion.${proysDestacados ? ' Proyectos destacados: ' + proysDestacados + '.' : ''}`
+      ]
+    },
+    {
+      cargo: en ? 'Architecture & Site Inspection Intern' : 'Pasante de Arquitectura e Inspección de Obra',
+      fecha: '08/2022 - 02/2023',
+      sub: 'Intelligens Consultoría en Proyectos   |   Porlamar, Nueva Esparta',
+      puntos: en ? [
+        'Produced technical shop drawings for millwork (doors and windows), office and terrace layout proposals, and 3D volumetric facade models.',
+        'Calculated quantity takeoffs (bill of quantities) and assisted directly in on-site construction inspection, quality control, and progress tracking.'
+      ] : [
+        'Elaboración de detalles constructivos de carpintería y mobiliario (puertas y ventanas), propuestas de distribución para oficinas y terrazas, y modelado 3D de fachadas.',
+        'Cálculo de cómputos métricos y apoyo técnico directo en inspección, control de calidad y seguimiento de ejecución en obra.'
+      ]
+    }
+  ];
+
+  experiencias.forEach((exp, idx) => {
+    asegurarEspacio(15);
+    if (idx > 0) y += 1.8;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.15);
+    doc.setTextColor(...NOCHE);
+    doc.text(limpiarTextoPDF(exp.cargo), ML, y, { maxWidth: W - 40 });
+
+    doc.setFontSize(8.4);
+    doc.setTextColor(...ACERO);
+    doc.text(limpiarTextoPDF(exp.fecha), PW - MR, y, { align: 'right' });
+    y += 3.85;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.45);
+    doc.setTextColor(...GRIS);
+    doc.text(limpiarTextoPDF(exp.sub), ML, y);
+    y += 4.15;
+
+    for (const pt of exp.puntos) vineta(pt);
+  });
+
+  // 4. EDUCACIÓN
+  seccion(en ? 'Education' : 'Educación');
+  asegurarEspacio(13);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.15);
+  doc.setTextColor(...NOCHE);
+  doc.text(limpiarTextoPDF(en ? 'Bachelor of Architecture (B.Arch.)' : 'Arquitecto (Educación Universitaria)'), ML, y);
+
+  doc.setFontSize(8.4);
+  doc.setTextColor(...ACERO);
+  doc.text('2019 - 2024', PW - MR, y, { align: 'right' });
+  y += 3.85;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.45);
+  doc.setTextColor(...GRIS);
+  doc.text(limpiarTextoPDF('Instituto Universitario Politécnico "Santiago Mariño"   |   Porlamar, Nueva Esparta'), ML, y);
+  y += 4.1;
+
+  parrafo(
+    en ? 'Thesis: Architectural Proposal for the "BELIMAR" Plastic Recycling and Manufacturing Plant in Nueva Esparta. Distinction: Academic Merit University Scholarship (Alcaldía de Maneiro).'
+       : 'Trabajo de Grado: Propuesta arquitectónica de una planta de reciclaje y fabricación de plásticos "BELIMAR" en el Estado Nueva Esparta. Reconocimiento: Beca Universitaria al mérito académico (Alcaldía de Maneiro).',
+    8.55, GRIS, 3.9
+  );
+
+  // 5. HABILIDADES TÉCNICAS Y SOFTWARE
+  seccion(en ? 'Technical Skills & Software' : 'Habilidades Técnicas y Software');
+  const colEtiqueta = 45;
+  const colDetalle = W - colEtiqueta;
+  const gruposSkills = en ? [
+    ['BIM & Coordination', 'Autodesk Revit (Advanced, Families & Interiors), Navisworks, Tekla BIMsight'],
+    ['CAD, Civil & GIS', 'AutoCAD (Advanced), Civil 3D 2026 (Roadways), InfraWorks, ArcGIS Pro'],
+    ['3D & Visualization', 'SketchUp, Rhinoceros 7, Grasshopper (Parametric), 3ds Max 2026, Twinmotion'],
+    ['Design & Office', 'Adobe Creative Suite (Architectural Boards), Microsoft Office (Excel for BOQ)']
+  ] : [
+    ['BIM y Coordinación', 'Autodesk Revit (Avanzado, familias e interiorismo), Navisworks, Tekla BIMsight'],
+    ['CAD, Vialidad y SIG', 'AutoCAD Avanzado, Civil 3D 2026 (Vialidad), InfraWorks, ArcGIS Pro'],
+    ['Modelado 3D y Render', 'SketchUp, Rhinoceros 7, Grasshopper (paramétrico), 3ds Max 2026, Twinmotion'],
+    ['Diseño y Gestión', 'Adobe Creative Suite (presentación de láminas), Microsoft Office (Excel para cómputos)']
+  ];
+
+  // Escribe etiqueta y contenido en orden de lectura lineal (izquierda a derecha, fila por fila) para lectores ATS
+  const filaAlineada = (etiqueta, contenido) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.55);
+    const lineas = doc.splitTextToSize(limpiarTextoPDF(contenido), colDetalle);
+    asegurarEspacio(lineas.length * 3.95 + 1);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...NOCHE);
+    doc.text(limpiarTextoPDF(`${etiqueta}: `), ML, y);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...GRIS);
+    for (const ln of lineas) {
+      doc.text(ln, ML + colEtiqueta, y);
+      y += 3.95;
+    }
+    y += 0.6;
+  };
+
+  for (const [cat, det] of gruposSkills) filaAlineada(cat, det);
+
+  // 6. CERTIFICACIONES Y FORMACIÓN
+  seccion(en ? 'Certifications & Continuing Education' : 'Certificaciones y Formación');
+  const listaCerts = [
+    ...certs.slice(0, 3),
+    { titulo: 'Civil 3D 2026: Vialidad', entidad: 'Autodesk Authorized Training Center (Abstract)', anio: '2026' },
+    { titulo: 'Diseño, Mercadeo y Evaluación de Proyectos', entidad: 'UCAB y Fundación Konrad Adenauer', anio: '2025' },
+    { titulo: 'AutoCAD Avanzado (Presentación de Proyectos)', entidad: 'Colegio de Ingenieros (CIENE) y FPI', anio: '12/2022' }
+  ];
+
+  const anchoMaxCert = W - 4.2 - 18;
+  for (const c of listaCerts) {
+    const tit = limpiarTextoPDF(c.titulo);
+    const ent = limpiarTextoPDF(c.entidad || '');
+    const yr = limpiarTextoPDF(c.anio || '');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.55);
+    const wTit = doc.getTextWidth(tit);
+    doc.setFont('helvetica', 'normal');
+    const sufijo = ent ? ` - ${ent}` : '';
+    const cabeEnUna = (wTit + doc.getTextWidth(sufijo)) <= anchoMaxCert;
+
+    if (cabeEnUna) {
+      asegurarEspacio(5);
+      doc.setFillColor(...OCRE);
+      doc.circle(ML + 1.2, y - 0.9, 0.58, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...NOCHE);
+      doc.text(tit, ML + 4.2, y);
+      if (sufijo) {
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...GRIS);
+        doc.text(sufijo, ML + 4.2 + wTit, y);
+      }
+      if (yr) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.35);
+        doc.setTextColor(...ACERO);
+        doc.text(yr, PW - MR, y, { align: 'right' });
+      }
+      y += 4.1;
+    } else {
+      const lineas = doc.splitTextToSize(`${tit}${sufijo}`, anchoMaxCert);
+      asegurarEspacio(lineas.length * 3.95 + 1);
+      doc.setFillColor(...OCRE);
+      doc.circle(ML + 1.2, y - 0.9, 0.58, 'F');
+      lineas.forEach((ln, i) => {
+        doc.setFont('helvetica', i === 0 ? 'bold' : 'normal');
+        doc.setFontSize(8.55);
+        doc.setTextColor(...(i === 0 ? NOCHE : GRIS));
+        doc.text(ln, ML + 4.2, y);
+        if (i === 0 && yr) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.35);
+          doc.setTextColor(...ACERO);
+          doc.text(yr, PW - MR, y, { align: 'right' });
+        }
+        y += 3.95;
+      });
+      y += 0.35;
+    }
+  }
+
+  y += 0.4;
+  parrafo(
+    en ? 'Specialized training: Advanced Revit, Grasshopper (4 certs), SketchUp (3 certs), 3ds Max 2026 & Twinmotion, Rhino 7, Advanced Navisworks, Advanced InfraWorks, ArcGIS Pro, and Sustainability.'
+       : 'Formación especializada: Revit Avanzado, Grasshopper (4 certificaciones), SketchUp (3 certificaciones), 3ds Max 2026 y Twinmotion, Rhino 7, Navisworks Avanzado, InfraWorks Avanzado, ArcGIS Pro y Sostenibilidad.',
+    8.3, GRIS, 3.8
+  );
+
+  // 7. IDIOMAS Y COMPETENCIAS
+  seccion(en ? 'Languages & Core Competencies' : 'Idiomas y Competencias');
+  filaAlineada(
+    en ? 'Languages' : 'Idiomas',
+    en ? 'Spanish: Native   |   English: Intermediate (technical documentation & BIM/CAD software)'
+       : 'Español: Nativo   |   Inglés: Intermedio (documentación técnica y software BIM/CAD)'
+  );
+  filaAlineada(
+    en ? 'Competencies' : 'Competencias',
+    en ? 'Site Inspection, Quantity Takeoffs (BOQ), BIM Coordination, Construction Detailing, Executive Drafting, Decision-Making, Teamwork, and Punctuality.'
+       : 'Inspección de obra, Cómputos métricos, Coordinación BIM, Detalles constructivos, Planimetría ejecutiva, Toma de decisiones, Trabajo en equipo y Puntualidad.'
+  );
+
+  doc.setProperties({
+    title: en ? 'Resume - Marcos Jimenez - Architect' : 'Hoja de Vida - Marcos Jimenez - Arquitecto',
+    subject: en ? 'Architecture, BIM & Construction Resume' : 'Hoja de Vida Profesional - Arquitectura, BIM y Obra',
+    author: 'Marcos Jimenez',
+    keywords: 'Hoja de Vida, Arquitecto, Urbanismo, Vialidad, Construcciones Diraspi, IUP Santiago Marino, BIM, Civil 3D, AutoCAD, InfraWorks, Revit, Navisworks, Inspeccion de Obra, Computos Metricos'
+  });
+
+  doc.save(en ? 'Resume_Arch_Marcos_Jimenez.pdf' : 'Hoja_de_Vida_Arq_Marcos_Jimenez.pdf');
+}
+const descargarCV = descargarHojaDeVida;
 </script>
 </body>
 </html>
