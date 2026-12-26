@@ -1295,7 +1295,7 @@ textarea{resize:vertical;max-width:100%;min-height:96px;max-height:320px}
 .valor article:hover,.sellos li:hover,.certs.destacadas li:hover{translate:0 -5px;border-color:var(--ocre)}
 .card-media{position:relative}
 .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff4 50%,transparent 65%) 150% 0/250% 100% no-repeat;transition:background-position .9s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 main{animation-duration:.6s!important;animation-timing-function:cubic-bezier(.2,.8,.2,1)!important}
 .rv{opacity:0;translate:0 36px}
 .rv.visto{opacity:1;translate:0 0;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.8,.2,1)!important}
@@ -1331,6 +1331,24 @@ a:hover .card-media::before,a:focus-visible .card-media::before{clip-path:inset(
 .plan-header>*:last-child{display:flex;flex-wrap:wrap;gap:10px;width:100%}
 .plan-header button:last-child{margin-left:auto;background:transparent;border-color:var(--ocre)}
 .pad:has(>.plan-header){width:100%;padding:40px clamp(20px,4vw,64px) 72px!important}
+html{overflow:hidden}
+@media(max-width:700px){
+header{flex-wrap:wrap;gap:6px 8px;padding:8px 14px}
+header .logo{order:0;margin-right:auto}
+header #idioma,header #tema,header #musica{order:1}
+header::after{content:"";order:2;flex-basis:100%;height:0}
+header a:not(.logo){order:3;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:40px;white-space:nowrap;padding:6px 4px;font-size:13px}
+header a:not(.logo)::before{display:none}
+.contacto .retrato{padding-block:24px!important;min-height:0!important}
+.contacto .retrato .foto{width:min(210px,58vw)!important;height:auto!important;aspect-ratio:4/5;margin-inline:auto}
+.habla{padding-top:28px!important}
+.trayectoria{padding:40px 18px 110px}
+.valor{gap:12px}.valor article:first-child{min-height:260px;padding:28px 22px}
+.certs.destacadas{grid-template-columns:1fr}.sellos{grid-template-columns:1fr 1fr}
+.cinta span{font-size:18px;padding-right:36px}
+.valor article:first-child::after{width:120px;height:140px;border-width:18px;right:-24px}
+.quien>section{padding-block:44px}
+}
 </style>
 </head>
 <body>
